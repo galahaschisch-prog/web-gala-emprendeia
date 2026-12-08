@@ -1,9 +1,9 @@
-# Web de Gala Haschisch · vista previa (BORRADOR v12)
+# Web de Gala Haschisch · vista previa (BORRADOR v13)
 
 Vista previa **borrador** de la landing de Gala Haschisch (@gala.emprendeia). No es la versión publicada.
 
 - Link de vista previa: https://galahaschisch-prog.github.io/web-gala-emprendeia/
-- Tiene la banda «BORRADOR v12» y está bloqueada para buscadores (`noindex` + `robots.txt`).
+- Tiene la banda «BORRADOR v13» y está bloqueada para buscadores (`noindex` + `robots.txt`).
 - Los recuadros amarillos son contenido a completar.
 - Los casos muestran solo el rubro, sin nombres de clientes.
 

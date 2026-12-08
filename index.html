@@ -60,11 +60,29 @@ p{margin:0 0 1em}
 .nav .btn{padding:10px 18px;font-size:1.05rem}
 .hero{position:relative;min-height:calc(100vh - 7.2rem);padding:64px 0 80px;display:flex;align-items:center;overflow:hidden;background:var(--crema)}
 .hero-fondo{position:absolute;inset:0;pointer-events:none;z-index:0}
-/* v10 (7/12): foto de portada de Gala. Fondo de la foto exactamente igual al cream de la página (#F2EFE9): sin marco, radio ni sombra.
-   Sin mesa: la imagen termina donde se apoyan los antebrazos de Gala, que quedan sobre el borde inferior del hero. */
-.hero-foto{position:relative;z-index:1;margin:0;pointer-events:none}
+/* v13: hero en capas dentro de .hero-foto (misma posición y tamaño que v11). La foto de Gala es un recorte con transparencia (1000×1074;
+   la cabeza empieza en y≈216 y los antebrazos tocan el borde inferior del hero). Capas, de atrás hacia adelante:
+   .hero-arco::before = halo Sapphire difuso (radial-gradient, sin filter) · .hero-arco::after = arco Sapphire (arriba semicircular),
+   con el borde superior entre la frente y los ojos: la cabeza y el pelo pasan por encima (profundidad) · .hero-gala = Gala con sombra suave.
+   El texto (z-index 2) nunca toca el arco ni la silueta (lo mide tests/recorrido.js). Movimiento: variables --p-* (scroll) y --t-* (puntero)
+   que pone el JS; la sombra va en la <img> y el movimiento en los contenedores, así el filtro no se recalcula en cada frame.
+   perspective-origin abajo al centro y transform-origin abajo: con la inclinación el borde inferior de Gala no se despega del hero. */
+.hero-foto{position:relative;z-index:1;margin:0;pointer-events:none;perspective:1100px;perspective-origin:50% 100%}
 .hero-foto picture,.hero-foto img{display:block;width:100%;height:auto}
-/* v10: WebP y PNG sin pérdida con fondo exacto (242,239,233) = cream de la página: los bordes rectos no se ven. El JPG queda solo como último fallback. Sin máscaras (regla v8). */
+.hero-arco{position:absolute;inset:0;z-index:0;--arco-x:18.5%;--arco-w:74%;--arco-top:37%;
+  transform:translate3d(var(--t-ax,0px),calc(var(--p-arco,0px) + var(--t-ay,0px)),0)}
+.hero-arco::before{content:"";position:absolute;left:calc(var(--arco-x) - 10%);width:calc(var(--arco-w) + 20%);top:calc(var(--arco-top) - 12%);bottom:-6%;
+  background:radial-gradient(closest-side,rgba(19,85,178,.22),rgba(19,85,178,.10) 55%,rgba(19,85,178,0))}
+.hero-arco::after{content:"";position:absolute;left:var(--arco-x);width:var(--arco-w);top:var(--arco-top);bottom:-4%;border-radius:9999px 9999px 0 0;
+  background:radial-gradient(90% 55% at 26% 8%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),linear-gradient(172deg,#1355B2 0%,#1355B2 38%,#0F4698 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.hero-gala{position:relative;z-index:1;transform-origin:50% 100%;
+  transform:translate3d(var(--t-gx,0px),calc(var(--p-gala,0px) + var(--t-gy,0px)),0) rotateX(var(--t-rx,0deg)) rotateY(var(--t-ry,0deg))}
+.hero-gala img{filter:drop-shadow(0 20px 26px rgba(10,30,80,.22)) drop-shadow(0 3px 7px rgba(10,30,80,.15))}
+.hero-foto.animando .hero-arco,.hero-foto.animando .hero-gala{will-change:transform}
+/* Si CONFIG.fotoHero pone otra foto (puede no tener transparencia): sin arco ni sombra. */
+#hero-foto.sin-arco .hero-arco{display:none}
+#hero-foto.sin-arco .hero-gala img{filter:none}
 .flor-hero{position:absolute;left:-18%;top:50%;width:min(56vw,680px);aspect-ratio:1;height:auto;transform:translateY(-50%);transform-origin:50% 50%;animation:heroMueve 28s ease-in-out infinite alternate;color:var(--sapphire)}
 .flor-hero svg,.flor-banda svg{width:100%;height:100%;display:block}
 .hero-contenido{position:relative;z-index:2;max-width:36em;padding-bottom:8px}
@@ -194,8 +212,9 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 
 .foto-slot picture{display:block;width:100%;height:100%}
 .foto-slot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-/* v9: el export de «Quién soy» trae una línea negra de 2 px en el borde izquierdo; se agranda 1,5 % desde la derecha para dejarla fuera del marco. */
-#sobre-gala .foto-slot img{transform:scale(1.015);transform-origin:100% 50%}
+/* v13: foto nueva de «Quién soy» (1086×1358, exactamente 4:5 como el marco): sin línea negra en el borde, así que ya no se agranda.
+   Centrada: entra entera, con la cara arriba y la notebook abajo sin recortar. */
+#sobre-gala .foto-slot img{object-position:50% 50%;transform:none}
 .foto-media{margin:26px 0 0;overflow:hidden;background:var(--crema-2);border-radius:var(--radio-bloque);box-shadow:0 18px 40px rgba(19,85,178,.08);position:relative}
 .foto-media picture,.foto-media img{display:block;width:100%;height:100%;object-fit:cover}
 .foto-media.ratio-3-2,.foto-media.ratio-16-9{position:relative}
@@ -364,18 +383,21 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
   .flor-hero{display:none}
   .hero-contenido{position:relative;z-index:2}
   .hero-foto{width:var(--hmw);max-width:none;flex:0 0 auto;margin:-90px 0 0 calc((100% - var(--hmw)) / 2 - var(--hmw) * .075)}
+  /* v13: arco más angosto y alto, centrado en Gala (x≈56 % de la imagen). */
+  .hero-arco{--arco-x:24%;--arco-w:64%;--arco-top:35%}
 }
 @keyframes heroMueveMovil{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(5deg) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .flor-hero{animation:none;transform:translateY(-50%)}
+  .hero-arco,.hero-gala{transform:none!important;will-change:auto!important}
   .llamada-punto{animation:none}
   .rv-tarjeta,.rv-tarjeta-in,.rv-chat i{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
-<div id="topbar"><div class="borrador" id="banda-borrador" role="note">BORRADOR v12 para revisión de Gala · no publicado · los recuadros amarillos son contenido a completar</div>
+<div id="topbar"><div class="borrador" id="banda-borrador" role="note">BORRADOR v13 para revisión de Gala · no publicado · los recuadros amarillos son contenido a completar</div>
 <header class="nav">
   <div class="contenedor">
     <a class="logo" href="#inicio">Gala<span>.</span></a>
@@ -412,13 +434,15 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
     <a class="chip" href="https://www.instagram.com/gala.emprendeia" target="_blank" rel="noopener">@gala.emprendeia</a>
     <p class="hero-meta">Ayudo a dueños de negocio y emprendedores a generar consultas y ventas con sus redes, con publicidad paga en Meta Ads, en 15 días.</p>
   </div>
-  <!-- v9 (7/12): «foto portada 1» de la carpeta WEB del Drive (parte derecha de la foto original). -->
+  <!-- v13: escena en capas. Arco Sapphire + halo (decorativos, solo CSS) detrás; Gala recortada con transparencia encima. -->
   <figure class="hero-foto" id="hero-foto">
-    <picture>
-      <source type="image/webp" srcset="img/hero-portada.webp">
-      <source type="image/png" srcset="img/hero-portada.png">
-      <img src="img/hero-portada.jpg" width="1000" height="1074" alt="Gala con anteojos, mirando a cámara" fetchpriority="high" decoding="async">
-    </picture>
+    <div class="hero-arco" aria-hidden="true"></div>
+    <div class="hero-gala">
+      <picture>
+        <source type="image/webp" srcset="img/hero-gala-1000.webp 1000w, img/hero-gala-2000.webp 2000w" sizes="(min-width:980px) min(53vw,800px), min(127vw,760px)">
+        <img src="img/hero-gala-1000.png" width="1000" height="1074" alt="Gala con anteojos, mirando a cámara" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </figure>
 </section>
 
@@ -426,8 +450,8 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
   <div class="contenedor sobre">
     <figure class="foto-slot">
       <picture>
-        <source type="image/webp" srcset="img/sobre-mi-quien-soy.webp">
-        <img src="img/sobre-mi-quien-soy.jpg" width="935" height="1169" alt="Gala sonriendo frente a su notebook, con la ciudad de fondo" loading="lazy" decoding="async">
+        <source type="image/webp" srcset="img/sobre-mi-quien-soy-543.webp 543w, img/sobre-mi-quien-soy.webp 1086w" sizes="(min-width:980px) 460px, min(92vw, 460px)">
+        <img src="img/sobre-mi-quien-soy.jpg" width="1086" height="1358" alt="Gala sonriendo frente a su notebook, con la ciudad de fondo" loading="lazy" decoding="async">
       </picture>
     </figure>
     <div>
@@ -1032,12 +1056,13 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
 
   if (CONFIG.fotoHero) {
     var cajaFoto = document.getElementById('hero-foto');
-    // v9: el hero ya trae su <picture>; si se configura otra foto, se reemplaza la existente (no se agrega una segunda).
+    // v9/v13: el hero ya trae su <picture>; si se configura otra foto, se reemplaza la existente (no se agrega una segunda).
     var imgHero = cajaFoto && cajaFoto.querySelector('img');
     if (imgHero) {
       [].forEach.call(cajaFoto.querySelectorAll('source'), function (s) { s.remove(); });
       imgHero.removeAttribute('width'); imgHero.removeAttribute('height');
       imgHero.src = CONFIG.fotoHero;
+      cajaFoto.classList.add('sin-arco'); // v13: la foto configurada puede no tener transparencia → sin arco ni sombra
     }
   }
 
@@ -1350,18 +1375,63 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     pedirRevision();
   }
 
-  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var foto = document.querySelector('.flor-hero') || document.querySelector('.hero-foto');
-    if (foto) {
-      var ticking = false;
-      window.addEventListener('scroll', function () {
-        if (ticking) return; ticking = true;
-        requestAnimationFrame(function () {
-          var y = window.scrollY || 0;
-          foto.style.setProperty('--py', (y * 0.12) + 'px');
-          ticking = false;
-        });
+  // v13: profundidad en el hero. Parallax al scroll (flor --py, arco/halo --p-arco; Gala queda fija para que sus antebrazos sigan
+  // tocando el borde inferior) e inclinación leve con el puntero (solo escritorio con mouse). Con prefers-reduced-motion no se registra nada.
+  var heroQuieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroSec = document.getElementById('inicio'), heroFig = document.getElementById('hero-foto');
+  if (!heroQuieto && heroSec) {
+    var flor = document.querySelector('.flor-hero');
+    var mqEsc = window.matchMedia ? window.matchMedia('(min-width: 980px)') : { matches: true };
+    var mqTilt = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 980px)') : { matches: false };
+    var heroVisible = true, scrollTick = false;
+    var acotar = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    var aplicarScroll = function () {
+      scrollTick = false;
+      var y = acotar(window.scrollY || 0, 0, heroSec.offsetTop + heroSec.offsetHeight);
+      if (flor) flor.style.setProperty('--py', (y * 0.12) + 'px');
+      if (heroFig) heroFig.style.setProperty('--p-arco', (mqEsc.matches ? acotar(y * 0.05, 0, 48) : acotar(y * 0.03, 0, 12)).toFixed(2) + 'px');
+    };
+    window.addEventListener('scroll', function () {
+      if (!heroVisible || scrollTick) return;
+      scrollTick = true; requestAnimationFrame(aplicarScroll);
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        heroVisible = es[0].isIntersecting;
+        if (!heroVisible) aplicarScroll(); // deja el valor final acotado al salir
+      }).observe(heroSec);
+    }
+
+    if (heroFig) {
+      // Inclinación: objetivo según la posición del puntero (-1…1) e interpolación suave (lerp) en rAF, sin rebotes.
+      var obj = { nx: 0, ny: 0 }, act = { nx: 0, ny: 0 }, tiltRaf = 0;
+      var pintar = function () {
+        act.nx += (obj.nx - act.nx) * 0.12; act.ny += (obj.ny - act.ny) * 0.12;
+        if (Math.abs(obj.nx - act.nx) < 0.002 && Math.abs(obj.ny - act.ny) < 0.002) { act.nx = obj.nx; act.ny = obj.ny; }
+        var st = heroFig.style, nx = act.nx, ny = act.ny;
+        st.setProperty('--t-ax', (-nx * 10).toFixed(2) + 'px');           // arco: sentido opuesto, ±10 / ±6 px
+        st.setProperty('--t-ay', (-ny * 6).toFixed(2) + 'px');
+        st.setProperty('--t-gx', (nx * 6).toFixed(2) + 'px');             // Gala: ±6 px; en y solo baja (hasta 4 px) para no despegarse del borde
+        st.setProperty('--t-gy', (Math.max(0, ny) * 4).toFixed(2) + 'px');
+        st.setProperty('--t-ry', (nx * 2).toFixed(3) + 'deg');            // rotación máxima ±2°
+        st.setProperty('--t-rx', (-ny * 2).toFixed(3) + 'deg');
+        if (act.nx === obj.nx && act.ny === obj.ny) {
+          tiltRaf = 0;
+          if (!obj.nx && !obj.ny) heroFig.classList.remove('animando');
+          return;
+        }
+        tiltRaf = requestAnimationFrame(pintar);
+      };
+      var mover = function () { heroFig.classList.add('animando'); if (!tiltRaf) tiltRaf = requestAnimationFrame(pintar); };
+      heroSec.addEventListener('pointermove', function (e) {
+        if (!mqTilt.matches || e.pointerType !== 'mouse') return;
+        var r = heroSec.getBoundingClientRect();
+        obj.nx = acotar((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+        obj.ny = acotar((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+        mover();
       }, { passive: true });
+      heroSec.addEventListener('pointerleave', function () { obj.nx = 0; obj.ny = 0; mover(); }, { passive: true });
+      heroSec.setAttribute('data-hero-movimiento', 'activo');
     }
   }
 
