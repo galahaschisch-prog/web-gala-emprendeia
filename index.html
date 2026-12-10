@@ -455,6 +455,11 @@ body.vista-formulario .menu,body.vista-formulario .nav .btn{display:none!importa
 .res-titulo{font-size:1.35rem;line-height:1.3}
 .nota{font-size:.92rem;margin-top:18px}
 .gracias-agenda{font-weight:700;margin-top:14px}
+.optin-pregunta{font-weight:700;margin-top:18px}
+#btn-recomendaciones{margin-top:14px}
+.optin-estado{margin-top:12px;font-weight:700}
+.optin-estado:empty{display:none}
+#res-no-calificado .js-volver{margin-top:14px}
 .agenda-marco{margin:18px 0;border-radius:var(--radio-bloque);overflow:hidden;border:1px solid var(--line)}
 .agenda-marco iframe{width:100%;height:640px;border:0;display:block}
 .agenda-marco .ph-bloque{padding:40px 16px}
@@ -533,6 +538,8 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 </style>
 </head>
 <body>
+<!--PIXEL-NOSCRIPT-INICIO-->
+<!--PIXEL-NOSCRIPT-FIN-->
 <script>
 /* v15: vista aparte del formulario. Con ?plan=…, ?formulario o #formulario la página muestra solo el formulario (sin parpadeo de la landing). */
 (function () { var q = location.search, h = location.hash; if (/[?&](plan|formulario)(=|&|$)/.test(q) || h === '#formulario') document.body.classList.add('vista-formulario'); })();
@@ -974,11 +981,14 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         <p class="gracias-agenda" id="gracias-agenda" hidden>¡Gracias, <span class="js-nombre"></span>! Quedó agendada tu llamada. Te escribo por WhatsApp para recordártela.</p>
       </div>
 
+      <!-- v15l: no califica (inversión menor a $200.000/mes o puntaje bajo). Sin agenda: ni iframe ni botón de horario. El lead igual se guarda (pestaña «No califica»).
+           v15m: título sin nombre + opt-in de recomendaciones base (no pide el mail de nuevo: usa el del formulario; marca recomendaciones_optin en la planilla). -->
       <div class="resultado" id="res-no-calificado" aria-live="polite">
-        <p><span class="ph">[DATO A CONFIRMAR CON GALA: ¿el formulario filtra y no agenda a todos? El borrador anterior decía que sí. Si no filtra, esta pantalla no existe.]</span></p>
-        <h3>Gracias, <span class="js-nombre"></span>.</h3>
-        <p>Todavía no es el momento ideal para una llamada y prefiero no hacerte perder tiempo.</p>
-        <p>Cuando tu situación cambie, volvé a completar el formulario y lo vemos juntos.</p>
+        <h3>Gracias por querer avanzar juntos.</h3>
+        <p>El presupuesto para invertir es demasiado poco para comenzar con anuncios en Meta. Una vez que tu negocio avance, podemos comenzar a crearlos.</p>
+        <p class="optin-pregunta" id="optin-pregunta">¿Te gustaría que te envíe recomendaciones base para comenzar a crecer tu negocio?</p>
+        <button type="button" class="btn btn-primario" id="btn-recomendaciones" aria-describedby="optin-pregunta">Sí, quiero recibirlas</button>
+        <p class="optin-estado" id="optin-estado" role="status" aria-live="polite"></p>
         <a class="btn btn-secundario js-volver" href="./">Volver al inicio</a>
       </div>
       <p class="aviso-maqueta centro" id="aviso-modo"></p>
@@ -1041,16 +1051,25 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 <script>
 /* ===== CONFIGURACIÓN (Gala edita solo esto) ===== */
 var CONFIG = Object.assign({
-  // URL de la app web de Apps Script (apps-script/Codigo.gs implementado con la cuenta de Gala). Vacío = modo maqueta (no guarda en la planilla).
+  // PLANILLA DE LEADS → pegá la URL /exec acá, entre las comillas (UNA línea): Apps Script → Implementar → Aplicación web →
+  // «URL de la aplicación web», la que termina en /exec (no la que termina en /dev). Se pega completa, con https.
+  // Vacío = modo maqueta: no guarda en la planilla (solo en este navegador) y avisa «Modo maqueta» al final.
+  // v15m: conectado a la app web de Apps Script de Gala (planilla de leads). Las pruebas lo pisan con su endpoint falso.
   endpoint: '',
   // URL del programa de citas de Google Calendar (llamada de diagnóstico). Si califica, la agenda se muestra directo en la pantalla de resultado.
   // v15h: programa de citas de Gala (llamada de diagnóstico de 30 min por Meet). Se embebe bien: Google no bloquea el iframe.
   agendaUrl: 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ08Cg4G2svJ1wFeJEDyd26gvxw15c_Fs0gHQZHkmvGbffBXbhCOt9WQoGsBKKKX1ug7sK3Z0X_t',
   agendaEmbebida: true,
-  // Píxel de Meta: pegá acá el ID numérico (Administrador de eventos → Orígenes de datos → tu píxel → «ID del píxel»).
-  // Vacío = no se carga nada de Meta. Con ID, dispara: PageView al cargar cualquier vista · ViewContent al abrir la vista del
+  // Píxel de Meta: pegá acá el ID numérico del píxel, entre las comillas (UNA línea), solo números, p. ej. '123456789012345'
+  // (Administrador de eventos → Orígenes de datos → tu píxel → «ID del píxel»).
+  // Vacío o inválido (no son solo números) = no se carga nada de Meta: no se pide fbevents.js, no existe window.fbq y pixel() no hace nada.
+  // Con ID, dispara: PageView al cargar cualquier vista · ViewContent al abrir la vista del
   // formulario (content_name = plan elegido o «formulario») · Lead al enviar el formulario (content_name = plan recomendado,
   // status = calificado / no_calificado) · Schedule al tocar «Elegir horario» en la pantalla de la agenda.
+  // El clic DENTRO de la agenda embebida (iframe de Google Calendar) no se puede detectar desde esta página (es otro sitio),
+  // por eso Schedule se dispara en el botón «Elegir horario» y no al reservar el turno.
+  // v15l: píxel de Gala. Es lo que va a producción. node tests/build.js arma con este ID el bloque noscript del píxel (un solo lugar)
+  // y publicar-vista-previa.sh lo vacía en la copia de la vista previa de GitHub Pages (borrador: no ensucia los datos).
   metaPixelId: '',
   // Pesos por US$1 para los rangos en dólares del formulario. No lo edites acá: se cambia en src/reglas.js (tipoCambioARS)
   // y node tests/build.js lo copia a este CONFIG, a REGLAS y a Codigo.gs (así la planilla guarda el mismo texto).
@@ -1085,9 +1104,9 @@ if (ofertaVigente(CONFIG.ofertaFin)) document.documentElement.classList.add('ofe
 <script>
 /*REGLAS-INICIO (no editar a mano en index.html ni en Codigo.gs: se edita src/reglas.js y se corre node tests/build.js) */
 var REGLAS = {
-  version: '2026-12-09',
+  version: '2026-12-10',
   umbral: 55, // puntaje mínimo (de 100) para ver la agenda de diagnóstico
-  pisoARS: 200000, // por debajo: se recomienda Consultoría (no se descarta)
+  pisoARS: 200000, // v15l: por debajo (inversión «bajo») NO califica nunca, sin importar el puntaje (se sigue recomendando Consultoría)
   corteOptimizacionARS: 762000, // por encima: Optimización (si ya tiene campañas)
   // Tipo de cambio (ÚNICO lugar donde se cambia): pesos por US$1. Solo arma los rangos en dólares del formulario
   // (piso y corte convertidos y redondeados, ver usdRedondo). La recomendación y el puntaje usan las bandas, no el monto.
@@ -1191,7 +1210,9 @@ function puntosInversion(banda) {
   return 0;
 }
 
-// Devuelve { score, calificado, motivo }. El piso de pauta ya no descalifica: deriva a Consultoría.
+// Devuelve { score, calificado, motivo }.
+// v15l (decisión de Gala, 10/12/2026): inversión «bajo» (menos de $200.000/mes o su equivalente en USD) NO califica
+// NUNCA, aunque el puntaje pase el umbral. El puntaje se sigue calculando igual y el motivo lo aclara.
 function puntuar(d) {
   d = d || {};
   var score = 0, partes = [];
@@ -1207,9 +1228,11 @@ function puntuar(d) {
   if (whatsappValido(d.whatsapp)) extra += 5;
   if (String(d.nombre || '').trim().length >= 2) extra += 5;
   score += extra; partes.push('datos completos +' + extra);
-  var calificado = score >= REGLAS.umbral;
+  var presupuestoBajo = d.inversion === 'bajo';
+  var calificado = !presupuestoBajo && score >= REGLAS.umbral;
   var motivo = partes.join(' · ') + ' = ' + score +
-    ' → ' + (calificado ? 'calificado' : 'no calificado') + ' (umbral ' + REGLAS.umbral + ')';
+    ' → ' + (calificado ? 'calificado' : 'no calificado') + ' (umbral ' + REGLAS.umbral +
+    (presupuestoBajo ? '; inversión menor al piso: no califica nunca' : '') + ')';
   return { score: score, calificado: calificado, motivo: motivo };
 }
 
@@ -1278,9 +1301,12 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     }
   }
 
-  // Píxel de Meta (ver CONFIG.metaPixelId): sin ID no se carga nada y pixel() no hace nada.
-  function pixel(ev, params) { if (window.fbq) window.fbq('track', ev, params || {}); }
+  // Píxel de Meta (ver CONFIG.metaPixelId): sin ID válido no se carga nada y pixel() no hace nada
+  // (v15l: depende de pixelActivo, no de que exista algún window.fbq ajeno).
+  var pixelActivo = false;
+  function pixel(ev, params) { if (pixelActivo && window.fbq) window.fbq('track', ev, params || {}); }
   if (/^\d{6,20}$/.test(String(CONFIG.metaPixelId))) {
+    pixelActivo = true;
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', String(CONFIG.metaPixelId)); pixel('PageView');
   }
@@ -1502,9 +1528,26 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
   form.addEventListener('submit', function (e) { e.preventDefault(); btnSig.click(); });
   form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); btnSig.click(); } });
 
+  // v15l: POST «simple» a CONFIG.endpoint: text/plain;charset=utf-8 con el JSON en el cuerpo. Así el navegador no hace
+  // preflight CORS (Apps Script no responde OPTIONS) y sigue solo la redirección 302 de la app web a googleusercontent.com.
+  // Máximo ~20 s (AbortController): si vence, si la respuesta no es 2xx o si no es JSON válido, se trata como error
+  // (enviar() muestra #error-envio y reactiva el botón).
+  var TIEMPO_MAX_ENVIO_MS = 20000;
   function post(obj) {
-    return fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) })
-      .then(function (r) { return r.json(); });
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var reloj = ctrl ? setTimeout(function () { ctrl.abort(); }, TIEMPO_MAX_ENVIO_MS) : null;
+    var fin = function () { if (reloj) clearTimeout(reloj); };
+    return fetch(CONFIG.endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj),
+      redirect: 'follow', signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var j = JSON.parse(t); // JSON inválido → error
+      if (!j || typeof j !== 'object') throw new Error('respuesta');
+      fin(); return j;
+    }, function (e) { fin(); throw e; });
   }
 
   function enviar() {
@@ -1538,6 +1581,8 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     document.body.setAttribute('data-plan', plan);
     if (r.maqueta) document.getElementById('aviso-modo').textContent = 'Modo maqueta: no se guardó en ninguna planilla (puntaje ' + r.score + '/100, plan ' + nombrePlan + ').';
     pixel('Lead', { content_name: plan, status: calificado ? 'calificado' : 'no_calificado' });
+    // v15l: la agenda (iframe + «Elegir horario» + su clic) existe SOLO para calificados. Si el servidor dice calificado=false
+    // (p. ej. inversión menor a $200.000/mes), manda el servidor y no se prepara nada de agenda.
     if (calificado) prepararAgenda();
     res.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
@@ -1552,12 +1597,31 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
       if (CONFIG.agendaEmbebida) { var f = document.createElement('iframe'); f.src = CONFIG.agendaUrl; f.title = 'Elegí tu horario'; f.loading = 'lazy'; marco.appendChild(f); }
       else marco.style.display = 'none';
     }
+    // Schedule va en este botón: el clic dentro del iframe de Google Calendar (la reserva) no es detectable desde acá.
     btn.addEventListener('click', function (e) {
       if (!CONFIG.agendaUrl) e.preventDefault();
       pixel('Schedule');
       if (CONFIG.endpoint && leadId) post({ accion: 'agenda', lead_id: leadId }).catch(function () {});
     });
   }
+
+  // v15m: opt-in de recomendaciones base (pantalla de no calificado). No pide el mail de nuevo: el servidor marca
+  // recomendaciones_optin en la fila del lead (lead_id). Sin endpoint (modo maqueta) solo simula. Sin evento de píxel.
+  var btnRecom = document.getElementById('btn-recomendaciones'), optinEstado = document.getElementById('optin-estado');
+  btnRecom.addEventListener('click', function () {
+    if (btnRecom.disabled) return;
+    btnRecom.disabled = true; optinEstado.textContent = '';
+    var p = !CONFIG.endpoint ? Promise.resolve({ ok: true, maqueta: true })
+      : leadId ? post({ accion: 'recomendaciones', lead_id: leadId })
+      : Promise.reject(new Error('sin lead_id'));
+    p.then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.error) || 'error');
+      optinEstado.textContent = '¡Listo! Te las enviamos al mail que dejaste.';
+    }).catch(function () {
+      optinEstado.textContent = 'No pudimos registrarlo. Probá de nuevo.';
+      btnRecom.disabled = false;
+    });
+  });
 
   // Botón flotante (celular): «Ver planes» → #planes (scroll suave por CSS; sin animación con prefers-reduced-motion).
   // Se ve fuera del hero (que ya tiene su botón), se esconde al llegar al pie (v15c: así no tapa el mail ni la política) y,
@@ -1738,6 +1802,8 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
   // v15g: ?privacidad → vista aparte con la política (si la URL también pide el formulario, gana el formulario).
   function enVistaPrivacidad() { return !enVistaFormulario() && params.has('privacidad'); }
   var tituloLanding = document.title;
+  // v15l: ViewContent una vez por cada entrada a la vista del formulario (antes se repetía con cada hashchange estando adentro).
+  var formularioVisto = false;
   function abrirVista(desdeHash) {
     var activa = enVistaFormulario(), priv = enVistaPrivacidad();
     document.body.classList.toggle('vista-formulario', activa);
@@ -1745,11 +1811,12 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     document.title = priv ? 'Política de privacidad · Gala Haschisch' : tituloLanding;
     document.getElementById('logo').setAttribute('href', (activa || priv) ? volverA : '#inicio');
     if (priv && !desdeHash) window.scrollTo(0, 0);
-    if (!activa) return;
+    if (!activa) { formularioVisto = false; return; }
     var planUrl = params.get('plan');
     if (!desdeHash && planUrl && PLANES_URL.indexOf(planUrl) >= 0 && marcarPlanInteres(planUrl)) mostrar(Math.min(pasoPlan + 1, total));
     else mostrar(1);
-    pixel('ViewContent', { content_name: (planUrl && PLANES_URL.indexOf(planUrl) >= 0) ? planUrl : 'formulario' });
+    if (!formularioVisto) pixel('ViewContent', { content_name: (planUrl && PLANES_URL.indexOf(planUrl) >= 0) ? planUrl : 'formulario' });
+    formularioVisto = true;
     window.scrollTo(0, 0);
   }
   mostrar(1);
