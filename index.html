@@ -400,7 +400,7 @@ body.vista-formulario .menu,body.vista-formulario .nav .btn{display:none!importa
 .toggle button[aria-pressed="true"]{background:var(--sapphire);color:var(--blanco)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
 .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--sapphire)}
-.enlace-pendiente{text-decoration:underline!important;text-underline-offset:3px}
+.check a{font-weight:700;text-underline-offset:3px}
 .error{color:#8a1538;font-size:.85rem;font-weight:700;margin-top:6px;display:none}
 .invalido .error{display:block}
 .invalido input,.invalido .opcion span{border-color:#8a1538}
@@ -418,6 +418,20 @@ body.vista-formulario .menu,body.vista-formulario .nav .btn{display:none!importa
 .agenda-marco .ph-bloque{padding:40px 16px}
 .aviso-maqueta{font-size:.8rem;margin-top:12px}
 @media (min-width:720px){.form-caja{padding:40px 40px}}
+/* v15g: política de privacidad en VISTA APARTE (?privacidad), mismo mecanismo que el formulario: se ocultan la landing, el pie,
+   el menú, los botones de la cabecera y el flotante; queda la banda BORRADOR y el noindex de toda la página. */
+#privacidad{display:none}
+body.vista-privacidad #privacidad{display:block;min-height:calc(100vh - 7rem)}
+body.vista-privacidad main > section:not(#privacidad),body.vista-privacidad footer,body.vista-privacidad .cta-flotante,
+body.vista-privacidad .menu,body.vista-privacidad .nav .btn{display:none!important}
+.privacidad .texto-legal{max-width:720px;margin:0 auto}
+.privacidad h1{font-size:clamp(2rem,4.6vw,3.15rem)}
+.privacidad h2{font-size:1.4rem;letter-spacing:-.03em;margin-top:1.6em}
+.privacidad ul{padding-left:1.2em;margin:0 0 1em}
+.privacidad li{margin-bottom:.35em}
+.privacidad .actualizada{font-size:.9rem}
+.privacidad .legal-ley{font-size:.92rem}
+.privacidad .btn{margin-top:18px}
 
 /* ===== 14 · Pie y botón flotante ===== */
 footer{border-top:1px solid var(--line);font-size:.88rem;padding:32px 0;background:var(--crema)}
@@ -480,6 +494,8 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 <script>
 /* v15: vista aparte del formulario. Con ?plan=…, ?formulario o #formulario la página muestra solo el formulario (sin parpadeo de la landing). */
 (function () { var q = location.search, h = location.hash; if (/[?&](plan|formulario)(=|&|$)/.test(q) || h === '#formulario') document.body.classList.add('vista-formulario'); })();
+/* v15g: vista aparte de la política de privacidad (?privacidad). Si la URL pide el formulario, gana el formulario. */
+(function () { if (!document.body.classList.contains('vista-formulario') && /[?&]privacidad(=|&|$)/.test(location.search)) document.body.classList.add('vista-privacidad'); })();
 </script>
 <div id="topbar"><div class="borrador" id="banda-borrador" role="note">BORRADOR v15 para revisión de Gala · no publicado · los recuadros amarillos son contenido a completar</div>
 <header class="nav">
@@ -491,7 +507,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <a href="#planes">Planes</a>
       <a href="#faq">Preguntas</a>
     </nav>
-    <a class="btn btn-primario" href="?formulario">Quiero empezar</a>
+    <a class="btn btn-primario" href="#planes">Quiero empezar</a>
   </div>
 </header></div>
 
@@ -526,7 +542,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
     </div>
     <p class="hero-bajada">Publicidad paga en Meta Ads para tener <span class="subrayado">resultados</span>.</p>
     <div class="hero-ctas">
-      <a class="btn btn-primario" href="?formulario">Quiero empezar</a>
+      <a class="btn btn-primario" href="#planes">Quiero empezar</a>
       <a class="btn btn-secundario" href="#planes">Ver planes</a>
     </div>
   </div>
@@ -659,7 +675,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       </figure>
     </div>
     <p class="nota-casos">Capturas reales de Meta, con nombres desenfocados.</p>
-    <p class="centro"><a class="btn btn-primario" href="?formulario">Quiero empezar</a></p>
+    <p class="centro"><a class="btn btn-primario" href="#planes">Quiero empezar</a></p>
   </div>
 </section>
 
@@ -690,7 +706,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <p>Hoy hay más competencia y el consumidor pide más. Si no aparecés, no mostrás tu marca y no hacés publicidad, terminás desapareciendo. Los referidos ya no alcanzan: hace falta volumen e invertir en el negocio.</p>
       <p>Quiero que las marcas en Argentina tengan buenos resultados y crean que sí se puede, con marca, buen posicionamiento y buena pauta, para tener rentabilidad y reinvertir.</p>
       <p>Para mí, si tus redes no venden, no está bueno. Por eso me involucro con cada marca y trabajo a largo plazo, cerca tuyo.</p>
-      <a class="btn btn-primario" href="?formulario">Quiero empezar</a>
+      <a class="btn btn-primario" href="#planes">Quiero empezar</a>
     </div>
   </div>
 </section>
@@ -829,7 +845,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </ul>
       </div>
     </div>
-    <p class="centro pv-cta"><a class="btn btn-primario" href="?formulario">Quiero empezar</a></p>
+    <p class="centro pv-cta"><a class="btn btn-primario" href="#planes">Quiero empezar</a></p>
   </div>
 </section>
 
@@ -891,6 +907,45 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
   </div>
 </section>
 
+<section class="seccion privacidad" id="privacidad" aria-labelledby="privacidad-titulo">
+  <div class="contenedor">
+    <a class="volver js-volver" href="./">← Volver a la web</a>
+    <div class="texto-legal">
+      <h1 id="privacidad-titulo">Política de privacidad</h1>
+      <p class="actualizada">Última actualización: 10 de diciembre de 2026.</p>
+      <p>Mi nombre es Gala Haschisch y soy la responsable de los datos que me dejás en el formulario de esta web. Acá te cuento qué datos te pido, para qué los uso y cómo podés pedirme que los corrija o los borre, según la Ley 25.326 de Protección de Datos Personales de Argentina.</p>
+
+      <h2>Qué datos te pido</h2>
+      <ul>
+        <li>Tu nombre y apellido, email y WhatsApp.</li>
+        <li>El nombre de tu negocio y qué vendés, tu rubro y tu Instagram o web (si me lo pasás).</li>
+        <li>Tus respuestas del formulario: con qué plan querés arrancar, en qué momento estás, cuánto invertís en pauta y en qué moneda, cómo venís con la publicidad, si sos quien decide y cuándo querés arrancar.</li>
+        <li>La fecha en que lo completaste y desde dónde llegaste a la web (por ejemplo, desde qué anuncio o publicación).</li>
+      </ul>
+
+      <h2>Para qué los uso</h2>
+      <ul>
+        <li>Para contactarte por email o WhatsApp y coordinar la llamada de diagnóstico.</li>
+        <li>Para recomendarte el plan que mejor te sirve.</li>
+        <li>Para mandarte información relacionada con lo que me consultaste.</li>
+        <li>Para crear públicos para mis anuncios en Meta (Facebook e Instagram).</li>
+      </ul>
+
+      <h2>Dónde se guardan</h2>
+      <p>En una planilla privada de Google, en mi cuenta.</p>
+
+      <h2>Con quién se comparten</h2>
+      <p>No vendo tus datos ni se los paso a nadie. Solo los usan las herramientas con las que trabajo: Google (donde se guardan y donde está mi agenda) y Meta (WhatsApp y los anuncios).</p>
+
+      <h2>Cómo pedir acceso, corrección o baja</h2>
+      <p>Cuando quieras, podés pedirme ver qué datos tengo tuyos, corregirlos o que los borre. Escribime a <a href="mailto:galahaschisch@gmail.com">galahaschisch@gmail.com</a> y me ocupo.</p>
+      <p class="legal-ley">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N.º 25.326. La Agencia de Acceso a la Información Pública, en su carácter de órgano de control de la Ley N.º 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+      <a class="btn btn-primario js-volver" href="./">Volver a la web</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -898,11 +953,11 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
     <p>© 2026 Gala Haschisch · <a href="https://www.instagram.com/gala.emprendeia" target="_blank" rel="noopener">@gala.emprendeia</a> · <a href="mailto:galahaschisch@gmail.com">galahaschisch@gmail.com</a></p>
     <p>Marketing de resultados · Pauta publicitaria · IA</p>
     <p>Los precios están en pesos argentinos. La inversión en pauta va aparte.</p>
-    <p><a class="enlace-pendiente">Política de privacidad</a> <span class="ph">[DATO A CONFIRMAR CON GALA: texto de la política de privacidad]</span></p>
+    <p><a href="?privacidad">Política de privacidad</a></p>
   </div>
 </footer>
 
-<div class="cta-flotante" id="cta-flotante"><a class="btn btn-primario" href="?formulario">Completar el formulario</a></div>
+<div class="cta-flotante" id="cta-flotante"><a class="btn btn-primario" href="#planes">Ver planes</a></div>
 
 <script>
 /* ===== CONFIGURACIÓN (Gala edita solo esto) ===== */
@@ -917,7 +972,9 @@ var CONFIG = Object.assign({
   // formulario (content_name = plan elegido o «formulario») · Lead al enviar el formulario (content_name = plan recomendado,
   // status = calificado / no_calificado) · Schedule al tocar «Elegir horario» en la pantalla de la agenda.
   metaPixelId: '',
-  tipoCambioARS: 0,
+  // Pesos por US$1 para los rangos en dólares del formulario. No lo edites acá: se cambia en src/reglas.js (tipoCambioARS)
+  // y node tests/build.js lo copia a este CONFIG, a REGLAS y a Codigo.gs (así la planilla guarda el mismo texto).
+  tipoCambioARS: 1630, // CONFIG = REGLAS.tipoCambioARS (lo sincroniza el build)
   mostrarBorrador: true,
   fotoHero: '', // URL o ruta de la foto de Gala para el fondo del hero
   // Estilo del titular del hero: 'a', 'b' o 'c' (para comparar sin tocar esto: agregá ?hero=a, ?hero=b o ?hero=c a la URL).
@@ -940,9 +997,11 @@ var REGLAS = {
   umbral: 55, // puntaje mínimo (de 100) para ver la agenda de diagnóstico
   pisoARS: 200000, // por debajo: se recomienda Consultoría (no se descarta)
   corteOptimizacionARS: 762000, // por encima: Optimización (si ya tiene campañas)
-  // Tipo de cambio: solo para mostrar equivalentes en USD. La recomendación usa bandas, no el monto convertido.
-  // 0 = no hay tipo cargado; las opciones en USD se muestran como «equivalente a $… ARS».
-  tipoCambioARS: 0,
+  // Tipo de cambio (ÚNICO lugar donde se cambia): pesos por US$1. Solo arma los rangos en dólares del formulario
+  // (piso y corte convertidos y redondeados, ver usdRedondo). La recomendación y el puntaje usan las bandas, no el monto.
+  // Confirmado por Gala el 10/12/2026: US$1 = $1.630. Al cambiarlo, correr node tests/build.js (lo copia a index.html,
+  // CONFIG.tipoCambioARS incluido, y a Codigo.gs).
+  tipoCambioARS: 1630,
   planes: {
     consultoria: { id: 'consultoria', nombre: 'Consultoría', precio: 187000, periodo: '', tagPrecio: 'pago único' },
     basico: { id: 'basico', nombre: 'Plan Básico', precio: 349000, periodo: '/mes', tagPrecio: '' },
@@ -958,10 +1017,11 @@ var REGLAS = {
       { v: 'auditoria', t: 'Quiero una mirada puntual, no un plan mensual' }
     ],
     inversion: [
-      { v: 'bajo', tARS: 'Menos de $200.000 por mes', tUSD: 'Menos del equivalente a $200.000 ARS por mes' },
-      { v: 'medio', tARS: 'Entre $200.000 y $762.000 por mes', tUSD: 'Entre el equivalente a $200.000 y $762.000 ARS por mes' },
-      { v: 'alto', tARS: 'Más de $762.000 por mes', tUSD: 'Más del equivalente a $762.000 ARS por mes' },
-      { v: 'no-se', tARS: 'Todavía no lo sé', tUSD: 'Todavía no lo sé' }
+      // Los textos en USD los arma textoInversion() con el tipo de cambio (mismas 3 bandas que en pesos).
+      { v: 'bajo', tARS: 'Menos de $200.000 por mes' },
+      { v: 'medio', tARS: 'Entre $200.000 y $762.000 por mes' },
+      { v: 'alto', tARS: 'Más de $762.000 por mes' },
+      { v: 'no-se', tARS: 'Todavía no lo sé' }
     ],
     situacion: [
       { v: 'nunca', t: 'Nunca pauté', p: 5 },
@@ -1004,18 +1064,31 @@ function whatsappE164(w) {
 
 function monedaDe(m) { return m === 'USD' ? 'USD' : 'ARS'; }
 
+// Monto en pesos → dólares «redondos» con REGLAS.tipoCambioARS: múltiplos de 25 por debajo de US$250 y de 100 desde ahí.
+// Con US$1 = $1.630: piso $200.000 ≈ US$123 → US$125 · corte $762.000 ≈ US$467 → US$500.
+function usdRedondo(ars) {
+  var tc = Number(REGLAS.tipoCambioARS) || 0;
+  if (tc <= 0) return 0;
+  var usd = ars / tc, paso = usd < 250 ? 25 : 100;
+  return Math.max(paso, Math.round(usd / paso) * paso);
+}
+
+// 125 → «US$125» · 1000 → «US$1.000» (punto de miles, como en pesos).
+function formatoUSD(n) {
+  return 'US$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
 function textoInversion(valor, moneda) {
   var o = opcionDe('inversion', valor);
   if (!o) return '';
   moneda = monedaDe(moneda);
-  if (moneda === 'USD' && REGLAS.tipoCambioARS > 0 && valor !== 'no-se') {
-    var piso = Math.round(REGLAS.pisoARS / REGLAS.tipoCambioARS);
-    var corte = Math.round(REGLAS.corteOptimizacionARS / REGLAS.tipoCambioARS);
-    if (valor === 'bajo') return 'Menos de USD ' + piso.toLocaleString('es-AR') + ' por mes (equivalente a $200.000 ARS)';
-    if (valor === 'medio') return 'Entre USD ' + piso.toLocaleString('es-AR') + ' y USD ' + corte.toLocaleString('es-AR') + ' por mes';
-    if (valor === 'alto') return 'Más de USD ' + corte.toLocaleString('es-AR') + ' por mes (equivalente a $762.000 ARS)';
+  if (moneda === 'USD' && valor !== 'no-se' && REGLAS.tipoCambioARS > 0) {
+    var piso = formatoUSD(usdRedondo(REGLAS.pisoARS)), corte = formatoUSD(usdRedondo(REGLAS.corteOptimizacionARS));
+    if (valor === 'bajo') return 'Menos de ' + piso + ' por mes';
+    if (valor === 'medio') return 'Entre ' + piso + ' y ' + corte + ' por mes';
+    if (valor === 'alto') return 'Más de ' + corte + ' por mes';
   }
-  return moneda === 'USD' ? o.tUSD : o.tARS;
+  return o.tARS;
 }
 
 function puntosInversion(banda) {
@@ -1100,7 +1173,6 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     var banda = document.getElementById('banda-borrador');
     if (banda) banda.remove();
   }
-  if (CONFIG.tipoCambioARS) REGLAS.tipoCambioARS = Number(CONFIG.tipoCambioARS) || 0;
 
   if (CONFIG.fotoHero) {
     var cajaFoto = document.getElementById('hero-foto');
@@ -1166,7 +1238,7 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
       return '<div class="campo"><label for="instagram_web">Instagram o web <span class="ayuda">(opcional)</span></label><input id="instagram_web" name="instagram_web" maxlength="200"></div>';
     }
     if (nombre === 'consentimiento') {
-      return '<div class="campo" data-campo="consentimiento"><label class="check"><input type="checkbox" id="consentimiento" name="consentimiento"> <span>Acepto que Gala me contacte por email o WhatsApp sobre mi consulta y, si agendo una llamada, me mande un recordatorio por WhatsApp. <a class="enlace-pendiente">política de privacidad</a> <span class="ph">[DATO A CONFIRMAR CON GALA: texto y enlace de la política]</span></span></label><div class="error">Necesito tu OK para contactarte.</div></div>';
+      return '<div class="campo" data-campo="consentimiento"><label class="check"><input type="checkbox" id="consentimiento" name="consentimiento"> <span>Acepto que Gala me contacte por email o WhatsApp sobre mi consulta y, si agendo una llamada, me mande un recordatorio por WhatsApp. Leé la <a href="?privacidad" target="_blank" rel="noopener">política de privacidad<span class="sr-only"> (se abre en otra pestaña)</span></a>.</span></label><div class="error">Necesito tu OK para contactarte.</div></div>';
     }
     return '';
   }
@@ -1220,8 +1292,7 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
   function avisoCambio() {
     var el = document.getElementById('aviso-cambio');
     if (!el) return;
-    if (moneda === 'USD' && !REGLAS.tipoCambioARS) el.textContent = 'Todavía no hay un tipo de cambio cargado: las opciones se muestran como equivalente en pesos. La recomendación usa la misma banda.';
-    else if (moneda === 'USD') el.textContent = 'Equivalencias con un tipo de cambio de referencia de $' + REGLAS.tipoCambioARS.toLocaleString('es-AR') + ' por dólar. [a completar / actualizar]';
+    if (moneda === 'USD') el.textContent = 'Montos aproximados en dólares.';
     else el.textContent = '';
   }
   avisoCambio();
@@ -1407,13 +1478,14 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     });
   }
 
-  // Botón flotante (celular): se ve fuera del hero (que ya tiene su botón) y se esconde al llegar al pie (v15c: sin sección de cierre,
-  // la página termina en las preguntas y el pie; así no tapa el mail ni la política). En la vista formulario lo oculta el CSS.
-  var flot = document.getElementById('cta-flotante'), hero = document.getElementById('inicio'), pie = document.querySelector('footer');
+  // Botón flotante (celular): «Ver planes» → #planes (scroll suave por CSS; sin animación con prefers-reduced-motion).
+  // Se ve fuera del hero (que ya tiene su botón), se esconde al llegar al pie (v15c: así no tapa el mail ni la política) y,
+  // v15g, mientras #planes está en pantalla (ya estás ahí y no tapa los botones de las tarjetas). En las vistas aparte lo oculta el CSS.
+  var flot = document.getElementById('cta-flotante'), hero = document.getElementById('inicio'), pie = document.querySelector('footer'), secPlanes = document.getElementById('planes');
   if ('IntersectionObserver' in window) {
-    var vis = { hero: true, pie: false };
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === hero ? 'hero' : 'pie'] = e.isIntersecting; }); flot.classList.toggle('visible', !vis.hero && !vis.pie); });
-    io.observe(hero); io.observe(pie);
+    var vis = { hero: true, pie: false, planes: false };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === hero ? 'hero' : (e.target === pie ? 'pie' : 'planes')] = e.isIntersecting; }); flot.classList.toggle('visible', !vis.hero && !vis.pie && !vis.planes); });
+    io.observe(hero); io.observe(pie); io.observe(secPlanes);
   }
 
   // v10: en celular (<720px) el botón flotante se esconde mientras se superpondría con alguna foto.
@@ -1554,10 +1626,16 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
   var volverA = location.pathname || './';
   Array.prototype.forEach.call(document.querySelectorAll('.js-volver'), function (a) { a.setAttribute('href', volverA); });
   function enVistaFormulario() { return params.has('plan') || params.has('formulario') || location.hash === '#formulario'; }
+  // v15g: ?privacidad → vista aparte con la política (si la URL también pide el formulario, gana el formulario).
+  function enVistaPrivacidad() { return !enVistaFormulario() && params.has('privacidad'); }
+  var tituloLanding = document.title;
   function abrirVista(desdeHash) {
-    var activa = enVistaFormulario();
+    var activa = enVistaFormulario(), priv = enVistaPrivacidad();
     document.body.classList.toggle('vista-formulario', activa);
-    document.getElementById('logo').setAttribute('href', activa ? volverA : '#inicio');
+    document.body.classList.toggle('vista-privacidad', priv);
+    document.title = priv ? 'Política de privacidad · Gala Haschisch' : tituloLanding;
+    document.getElementById('logo').setAttribute('href', (activa || priv) ? volverA : '#inicio');
+    if (priv && !desdeHash) window.scrollTo(0, 0);
     if (!activa) return;
     var planUrl = params.get('plan');
     if (!desdeHash && planUrl && PLANES_URL.indexOf(planUrl) >= 0 && marcarPlanInteres(planUrl)) mostrar(Math.min(pasoPlan + 1, total));
