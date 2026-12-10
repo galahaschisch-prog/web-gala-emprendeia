@@ -105,6 +105,8 @@ p{margin:0 0 1em}
      «Que las» chico · «REDES» gigante (Anton, mayúsculas, Rose) · «en las que tanto te esforzás,» chico ·
      «conviertan en consultas» Anton Sapphire grande (menor que REDES) · «y ventas.» en rosa.
    C (la que manda, CONFIG.heroVariante): «y ventas.» en script Yellowtail Rose con trazo crema fino, en diagonal sobre «CONSULTAS».
+     v15b (pedido de Gala): en C «redes» también va en esa misma letra script Rose (no en Anton), en su propia línea, y los tamaños
+     tienen menos contraste: «redes» ≈ 1,49× «CONVIERTAN EN» y «Que las» / «en las que tanto te esforzás,» ≈ 0,48× (antes ≈ 0,27×).
    B: la misma jerarquía con «Y VENTAS.» en Anton Rose (opción 2, solo para comparar con ?hero=b).
    A: como C, pero «Que las» va chico al lado de «REDES», en la misma línea.
    Los tamaños grandes usan unidades del contenedor (cqi de .hero-titulo): cada línea casi llena el ancho del bloque sin pasarse. */
@@ -119,11 +121,11 @@ p{margin:0 0 1em}
 .hero--b .br1,.hero--b .br2,.hero--b .br3,.hero--b .br4,.hero--b .br5,
 .hero--c .br1,.hero--c .br2,.hero--c .br3,.hero--c .br4{display:block}
 /* Grandes (Anton, mayúsculas, interlineado muy apretado) */
-.hero--a .t2,.hero--a .t4,.hero--a .t5,.hero--b .t2,.hero--b .t4,.hero--b .t5,.hero--b .t6,.hero--c .t2,.hero--c .t4,.hero--c .t5{
+.hero--a .t2,.hero--a .t4,.hero--a .t5,.hero--b .t2,.hero--b .t4,.hero--b .t5,.hero--b .t6,.hero--c .t4,.hero--c .t5{
   font-family:var(--poster);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.004em;margin-right:0;white-space:nowrap}
-/* «REDES»: la más grande, en Rose (acento); el resto del titular sigue en Sapphire. */
+/* «REDES»/«redes» en Rose (acento); el resto del titular sigue en Sapphire. En A y B, Anton gigante; en C (v15b), script como «y ventas.». */
 .titular .t2{color:var(--rose);line-height:.84}
-.hero--b .t2,.hero--c .t2{font-size:min(calc(100cqi / 2.55),14rem);margin:.02em 0 .04em}
+.hero--b .t2{font-size:min(calc(100cqi / 2.55),14rem);margin:.02em 0 .04em}
 .hero--a .t2{font-size:min(calc(100cqi / 3.25),11rem)}
 .hero--a .t1{margin-right:.4em}
 .titular .t3{margin-top:.1em;margin-bottom:.3em}
@@ -131,10 +133,15 @@ p{margin:0 0 1em}
 .hero--b .t6{font-size:min(calc(100cqi / 5.75),6.6rem);color:var(--rose)}
 .hero--b .t4,.hero--b .t5,.hero--b .t6{line-height:.84}
 .titular .t5{margin-right:0}
-/* «y ventas.» en script (Yellowtail, Rose; trazo crema fino para que se despegue de «CONSULTAS») */
-.hero--a .t6,.hero--c .t6{position:relative;z-index:1;font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;line-height:1;
+/* Script (Yellowtail, Rose; trazo crema fino): «y ventas.» (A y C) en diagonal sobre «CONSULTAS», y en C también «redes» (v15b). */
+.hero--a .t6,.hero--c .t2,.hero--c .t6{position:relative;z-index:1;font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;line-height:1;
   color:var(--rose);-webkit-text-stroke:2px var(--crema);paint-order:stroke fill;text-shadow:0 2px 0 rgba(242,239,233,.9);
   font-size:calc(100cqi / 6.2);margin:-.42em .04em .14em auto;transform:rotate(-9deg)}
+/* v15b (C): menos contraste de tamaños. «redes» script ≈ 1,4× «CONVIERTAN EN»; «Que las» y «en las que tanto te esforzás,» ≈ 0,5×. */
+.hero--c .t2{font-size:calc(100cqi / 3.85);line-height:.84;margin:.07em 0 0 .06em;transform:rotate(-4deg);transform-origin:0 70%;white-space:nowrap}
+.hero--c .t1,.hero--c .t3{font-size:calc(100cqi / 12);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.hero--c .t3{margin-top:.04em;margin-bottom:.16em}
+.hero--c .t6{margin-bottom:.04em}
 .hero-bajada{font-family:var(--sans);font-weight:600;font-size:clamp(1.12rem,2.4vw,1.32rem);line-height:1.4;margin:20px 0 0;max-width:30em}
 /* Bajada: «resultados» con un trazo Rose debajo (el texto queda en Sapphire para que se lea bien sobre el cream). */
 .subrayado{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:.16em;text-underline-offset:.16em;text-decoration-skip-ink:none}
