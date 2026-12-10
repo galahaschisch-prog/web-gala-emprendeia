@@ -230,33 +230,41 @@ p{margin:0 0 1em}
 .pv-cta{margin-top:32px}
 @media (min-width:980px){.pv-grid{grid-template-columns:1fr 1fr;gap:56px}}
 
-/* ===== 4 · Clientes de más de un año (v15j: testimonios reales; tarjetas blancas como las de planes, inicial en un círculo) ===== */
-.grid-testimonios{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:22px}
+/* ===== 4 · Clientes de más de un año (v15k: las capturas de WhatsApp de los 3 testimonios, en grande; etiqueta chica arriba) ===== */
+/* Celular: una debajo de la otra a todo el ancho. Desde 720 px: 2 columnas; a la izquierda la 1 y la 2 apiladas (vertical + apaisada)
+   y a la derecha la 3 (muy vertical), así las dos columnas terminan casi a la misma altura y cada captura queda de ~490–550 px. */
+.grid-testimonios{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:40px}
 .grid-testimonios>li{min-width:0}
-.testimonio{margin:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;
-  background:var(--blanco);border:1px solid var(--line);border-radius:var(--radio-bloque);padding:28px 26px 26px}
-.testimonio-cabeza{display:flex;align-items:center;gap:14px}
-.testimonio-inicial{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1;letter-spacing:-.02em}
-.testimonio-inicial--fairy{background:var(--fairy);color:var(--sapphire)}
-.testimonio-inicial--sapphire{background:var(--sapphire);color:var(--blanco)}
-.testimonio-datos{min-width:0}
-.testimonio-nombre{font-size:1.3rem;margin:0 0 2px;letter-spacing:-.02em;overflow-wrap:anywhere}
-.testimonio-rubro{margin:0;font-size:.92rem;line-height:1.35}
+.testimonio{margin:0;position:relative;display:flex;flex-direction:column;gap:12px} /* relative: ancla los .sr-only (sin scroll horizontal) */
+.testimonio-cabeza{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.testimonio-nombre{flex:1 0 100%;font-size:1.2rem;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
+.testimonio-rubro{flex:1 0 100%;margin:0;font-size:.92rem;line-height:1.35}
 .testimonio-rubro::first-letter{text-transform:uppercase}
-.testimonio-tiempo{display:inline-block;margin:8px 0 0;padding:3px 11px;border-radius:12px;background:var(--fairy);color:var(--sapphire);
-  font-size:.78rem;font-weight:800;line-height:1.6}
-.testimonio-texto{margin:0;font-size:1rem;line-height:1.62}
-.testimonio-texto p{margin:0}
-.testimonio-texto .destacado{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--rose);
-  text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-skip-ink:none}
-/* «Leer más» (solo celular y solo con JS; sin JS o en escritorio el texto se ve completo y el botón queda oculto). */
-.testimonio-mas{align-self:flex-start;margin-top:-6px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;
-  font:inherit;font-weight:800;color:var(--sapphire);text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:2px;text-underline-offset:4px}
-.testimonio-mas:focus-visible{outline:3px solid var(--sapphire);outline-offset:2px;border-radius:6px}
-.testimonio--cerrado .tt-resto{display:none}
-.testimonio--cerrado .tt-inicio::after{content:" …"}
-@media (min-width:980px){.grid-testimonios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.testimonio-tiempo{display:inline-block;margin:0;padding:2px 10px;border-radius:12px;background:var(--fairy);color:var(--sapphire);
+  font-size:.76rem;font-weight:800;line-height:1.6}
+.testimonio-captura{position:relative;display:block;border-radius:22px;overflow:hidden;background:#1e1e1e;
+  box-shadow:0 14px 34px rgba(19,85,178,.16),0 2px 6px rgba(19,85,178,.10);transition:transform .15s ease,box-shadow .15s ease}
+.testimonio-captura img{width:100%;height:auto}
+.testimonio-captura:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(19,85,178,.22),0 3px 8px rgba(19,85,178,.12)}
+.testimonio-captura:focus-visible{outline:3px solid var(--sapphire);outline-offset:4px}
+.testimonio-lupa{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blanco);color:var(--sapphire);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.testimonio-lupa svg{width:22px;height:22px}
+@media (min-width:720px){
+  .grid-testimonios{grid-template-columns:minmax(0,.87fr) minmax(0,1fr);gap:36px 32px;align-items:start}
+  .grid-testimonios>li:nth-child(1){grid-column:1;grid-row:1}
+  .grid-testimonios>li:nth-child(2){grid-column:1;grid-row:2}
+  .grid-testimonios>li:nth-child(3){grid-column:2;grid-row:1 / span 2}
+}
+/* Visor (con JS): la captura en grande en un <dialog> modal. Cierra con el botón, clic afuera o Escape. Sin JS, el enlace abre el jpg. */
+.visor{padding:0;border:0;border-radius:18px;background:#1e1e1e;width:min(94vw,680px);max-width:none;max-height:92vh;overflow:auto;overscroll-behavior:contain}
+.visor::backdrop{background:rgba(9,24,52,.84)}
+.visor img{width:100%;height:auto}
+.visor-cerrar{position:fixed;top:14px;right:14px;z-index:1;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:var(--blanco);color:var(--sapphire);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.visor-cerrar svg{width:22px;height:22px}
+.visor-cerrar:focus-visible{outline:3px solid var(--fairy);outline-offset:3px}
+html.visor-abierto{overflow:hidden}
 
 /* ===== 5 · Resultados: capturas de Meta (v15: sin la lista de números grandes) ===== */
 /* Capturas: masonry con CSS columns (1 → 2 desde 720 → 3 desde 980). Rubro y texto encima, sin recuadro alrededor del texto. */
@@ -635,25 +643,41 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 <section class="seccion" id="clientes">
   <div class="contenedor">
     <h2>Clientes con quienes trabajo hace más de un año</h2>
-    <!-- v15j: 3 testimonios reales aprobados por Gala (con nombre). No editar las tarjetas a mano: se generan desde
-         CONFIG.testimonios en src/testimonios.js con node tests/build.js. Sin fotos: círculo con la inicial del nombre. -->
+    <!-- v15k: 3 testimonios reales aprobados por Gala (con nombre), como capturas de WhatsApp en grande (img/testimonio-1..3,
+         sin metadatos). El texto completo va oculto a la vista (.sr-only) para lectores de pantalla y buscadores. No editar a mano:
+         se genera desde CONFIG.testimonios en src/testimonios.js con node tests/build.js. -->
     <ul class="grid-testimonios">
 <!--TESTIMONIOS-INICIO-->
       <li><figure class="testimonio" id="testimonio-1">
-        <figcaption class="testimonio-cabeza"><span class="testimonio-inicial testimonio-inicial--fairy" aria-hidden="true">J</span><div class="testimonio-datos"><h3 class="testimonio-nombre">Juanmansilla.art</h3><p class="testimonio-rubro">edición de video y venta de cursos online</p><p class="testimonio-tiempo">Trabajamos juntos hace más de un año</p></div></figcaption>
-        <blockquote class="testimonio-texto"><p>«Galita! Hace más de un año que venimos trabajando en conjunto. Lo que más destaco es la atención y el asesoramiento constante. Valor que aprecio es el estar siempre a la vanguardia, informándote y aplicando nuevas herramientas. No solo tuvimos grandes resultados con Meta sino también en el progreso de los creativos y videos. Agradecido completamente y a cumplir más metas/objetivos 💪💪»</p></blockquote>
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Juanmansilla.art</h3><p class="testimonio-rubro">edición de video y venta de cursos online</p><p class="testimonio-tiempo">Trabajamos juntos hace más de un año</p></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-1.jpg"><picture>
+          <source type="image/webp" srcset="img/testimonio-1-600.webp 600w, img/testimonio-1.webp 1179w" sizes="(min-width:1120px) 560px, (min-width:720px) 50vw, calc(100vw - 48px)">
+          <img src="img/testimonio-1.jpg" width="1179" height="1035" alt="Captura de WhatsApp del testimonio de Juanmansilla.art" loading="lazy" decoding="async">
+        </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+        <blockquote class="sr-only"><p>«Galita! Hace más de un año que venimos trabajando en conjunto. Lo que más destaco es la atención y el asesoramiento constante. Valor que aprecio es el estar siempre a la vanguardia, informándote y aplicando nuevas herramientas. No solo tuvimos grandes resultados con Meta sino también en el progreso de los creativos y videos. Agradecido completamente y a cumplir más metas/objetivos 💪💪»</p></blockquote>
       </figure></li>
       <li><figure class="testimonio" id="testimonio-2">
-        <figcaption class="testimonio-cabeza"><span class="testimonio-inicial testimonio-inicial--sapphire" aria-hidden="true">F</span><div class="testimonio-datos"><h3 class="testimonio-nombre">Fratello Patas Flambeadas</h3><p class="testimonio-rubro">catering de patas y envíos a domicilio</p><p class="testimonio-tiempo">Trabajamos juntos hace 1 año y 3 meses</p></div></figcaption>
-        <blockquote class="testimonio-texto"><p>«Hace 1 año y tres meses que trabajo con Gala y los comienzos fueron auspiciosos y la verdad que <mark class="destacado">no paramos de crecer mes a mes</mark>. Si bien me falta un poco de contenido, vos sos un 10 de 10 en lo que hacés y gracias por tenerme tanta paciencia en las cosas técnicas. Me encanta trabajar con vos porque los resultados dan su fruto siempre y vas innovando día a día.»</p></blockquote>
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Fratello Patas Flambeadas</h3><p class="testimonio-rubro">catering de patas y envíos a domicilio</p><p class="testimonio-tiempo">Trabajamos juntos hace 1 año y 3 meses</p></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-2.jpg"><picture>
+          <source type="image/webp" srcset="img/testimonio-2-600.webp 600w, img/testimonio-2.webp 1179w" sizes="(min-width:1120px) 560px, (min-width:720px) 50vw, calc(100vw - 48px)">
+          <img src="img/testimonio-2.jpg" width="1179" height="940" alt="Captura de WhatsApp del testimonio de Fratello Patas Flambeadas" loading="lazy" decoding="async">
+        </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+        <blockquote class="sr-only"><p>«Hace 1 año y tres meses que trabajo con Gala y los comienzos fueron auspiciosos y la verdad que no paramos de crecer mes a mes. Si bien me falta un poco de contenido, vos sos un 10 de 10 en lo que hacés y gracias por tenerme tanta paciencia en las cosas técnicas. Me encanta trabajar con vos porque los resultados dan su fruto siempre y vas innovando día a día.»</p></blockquote>
       </figure></li>
       <li><figure class="testimonio" id="testimonio-3">
-        <figcaption class="testimonio-cabeza"><span class="testimonio-inicial testimonio-inicial--fairy" aria-hidden="true">A</span><div class="testimonio-datos"><h3 class="testimonio-nombre">Agrimensorya</h3><p class="testimonio-rubro">servicio de mensuras</p><p class="testimonio-tiempo">Trabajamos juntos hace un año</p></div></figcaption>
-        <blockquote class="testimonio-texto"><p>«<span class="tt-inicio">Hace un año que trabajamos con Gala y desde el primer día fue súper amable. Nos explicó todo y nos ayudó a conectar Instagram y Facebook. Siempre nos contó qué tipo de campañas íbamos a hacer y fue honesta con el presupuesto que había que invertir. Los resultados llegaron súper rápido: hoy <mark class="destacado">el 80% de nuestros clientes nos llegan a través de sus anuncios</mark>, y llegan súper calificados, sabiendo lo que necesitan.</span><span class="tt-resto" id="testimonio-3-resto"> Pudimos escalar bastante el negocio, al punto de tener más consultas de las que podíamos atender! Nos encanta trabajar con ella porque siempre le podemos pedir cambios o consultarle cosas, y nos explica todo con muy buena onda. Además, propone ideas nuevas todo el tiempo y nos enseñó un montón. Trabajar con Gala fue, de verdad, un aprendizaje constante. Gracias, Gala! Súper recomendable.</span>»</p></blockquote>
-        <button type="button" class="testimonio-mas" aria-expanded="true" aria-controls="testimonio-3-resto" hidden>Leer menos</button>
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Agrimensorya</h3><p class="testimonio-rubro">servicio de mensuras</p><p class="testimonio-tiempo">Trabajamos juntos hace un año</p></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-3.jpg"><picture>
+          <source type="image/webp" srcset="img/testimonio-3-600.webp 600w, img/testimonio-3.webp 1179w" sizes="(min-width:1120px) 560px, (min-width:720px) 50vw, calc(100vw - 48px)">
+          <img src="img/testimonio-3.jpg" width="1179" height="1968" alt="Captura de WhatsApp del testimonio de Agrimensorya" loading="lazy" decoding="async">
+        </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+        <blockquote class="sr-only"><p>«Hace un año que trabajamos con Gala y desde el primer día fue súper amable. Nos explicó todo y nos ayudó a conectar Instagram y Facebook. Siempre nos contó qué tipo de campañas íbamos a hacer y fue honesta con el presupuesto que había que invertir. Los resultados llegaron súper rápido: hoy el 80% de nuestros clientes nos llegan a través de sus anuncios, y llegan súper calificados, sabiendo lo que necesitan. Pudimos escalar bastante el negocio, al punto de tener más consultas de las que podíamos atender! Nos encanta trabajar con ella porque siempre le podemos pedir cambios o consultarle cosas, y nos explica todo con muy buena onda. Además, propone ideas nuevas todo el tiempo y nos enseñó un montón. Trabajar con Gala fue, de verdad, un aprendizaje constante. Gracias, Gala! Súper recomendable.»</p></blockquote>
       </figure></li>
 <!--TESTIMONIOS-FIN-->
     </ul>
+    <dialog class="visor" id="visor-testimonio" aria-label="Captura del testimonio en grande">
+      <button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <img alt="" decoding="async">
+    </dialog>
   </div>
 </section>
 
@@ -1677,24 +1701,31 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     rvIo.observe(rv);
   }
 
-  // v15j: testimonios largos de #clientes. En celular (< 720 px) quedan recortados en fin de oración con «Leer más» / «Leer menos»
-  // (botón con aria-expanded). Sin JS o en escritorio el texto se ve completo y el botón queda oculto.
-  var tmBotones = document.querySelectorAll('.testimonio-mas');
-  if (tmBotones.length) {
-    var mqTm = window.matchMedia ? window.matchMedia('(max-width: 719px)') : { matches: false };
-    var tmPoner = function (b, abierto) {
-      b.closest('.testimonio').classList.toggle('testimonio--cerrado', !abierto);
-      b.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-      b.textContent = abierto ? 'Leer menos' : 'Leer más';
-    };
-    var tmAjustar = function () {
-      Array.prototype.forEach.call(tmBotones, function (b) { b.hidden = !mqTm.matches; tmPoner(b, !mqTm.matches); });
-    };
-    Array.prototype.forEach.call(tmBotones, function (b) {
-      b.addEventListener('click', function () { tmPoner(b, b.getAttribute('aria-expanded') !== 'true'); });
+  // v15k: visor de las capturas de #clientes. Tocar una captura la abre en grande en un <dialog> modal (foco en «Cerrar»);
+  // cierra con el botón, con clic afuera (en el fondo) o con Escape, y el foco vuelve a la captura. Sin JS o sin <dialog>,
+  // el enlace abre el jpg (la captura se ve igual en la página). Usa la misma imagen que ya referencia el enlace.
+  var visor = document.getElementById('visor-testimonio');
+  if (visor && typeof visor.showModal === 'function') {
+    var visorImg = visor.querySelector('img'), visorDesde = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#clientes .testimonio-captura'), function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // nueva pestaña: lo de siempre
+        e.preventDefault();
+        var img = a.querySelector('img'), href = a.getAttribute('href');
+        visorImg.setAttribute('width', img.getAttribute('width')); visorImg.setAttribute('height', img.getAttribute('height'));
+        visorImg.src = /\.webp(\?|$)/.test(img.currentSrc || '') ? href.replace(/\.jpg$/, '.webp') : href;
+        visorImg.alt = img.alt;
+        visorDesde = a;
+        document.documentElement.classList.add('visor-abierto');
+        visor.showModal(); visor.scrollTop = 0;
+      });
     });
-    tmAjustar();
-    if (mqTm.addEventListener) mqTm.addEventListener('change', tmAjustar); else if (mqTm.addListener) mqTm.addListener(tmAjustar);
+    visor.querySelector('.visor-cerrar').addEventListener('click', function () { visor.close(); });
+    visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); }); // clic en el fondo
+    visor.addEventListener('close', function () {
+      document.documentElement.classList.remove('visor-abierto');
+      if (visorDesde) { visorDesde.focus(); visorDesde = null; }
+    });
   }
 
   // v15: vista aparte del formulario. ?plan=X (X válido) → arranca en el paso siguiente al de elegir plan, con X marcado.
