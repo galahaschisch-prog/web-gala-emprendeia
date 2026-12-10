@@ -18,7 +18,7 @@ Vista previa **borrador** de la landing de marca personal de Gala Haschisch (@ga
 
 ## Reglas
 1. **Solo números reales.** No inventar precios, resultados, testimonios ni métricas. Si falta un dato, dejar un recuadro amarillo «a completar».
-2. **Sin nombres de clientes.** Los casos se nombran por rubro (p. ej. «Inmobiliaria», «Consultora de salud»). Tampoco en atributos, comentarios, `alt` ni metadatos.
+2. **Sin nombres de clientes.** Los casos se nombran por rubro (p. ej. «Inmobiliaria», «Consultora de salud»). Tampoco en atributos, comentarios, `alt` ni metadatos. Única excepción: los testimonios de la sección «Clientes con quienes trabajo hace más de un año», con nombre aprobado por Gala (solo dentro de esa sección).
 3. **Mostrar a Gala antes de cualquier cambio publicado.** No publicar, no sacar la banda de borrador ni el `noindex` sin su OK.
 4. Sin teléfono ni email en la página. Contacto: Instagram @gala.emprendeia.
 5. Precios vigentes (aprobados): Básico $349.000/mes · Optimización $512.000/mes · Auditoría 1h30 $253.000 · Consultoría [PRECIO CONSULTORÍA]. El presupuesto de anuncios va aparte.
