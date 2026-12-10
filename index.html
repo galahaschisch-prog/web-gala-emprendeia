@@ -239,10 +239,10 @@ p{margin:0 0 1em}
 .caso-zoom{display:block;cursor:zoom-in}
 .caso picture{display:block}
 .caso img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--blanco)}
-.caso figcaption{padding:0 0 12px;font-size:.92rem;line-height:1.5}
-.caso-rubro{display:block;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
-.caso-rubro .ph{text-transform:none;letter-spacing:0;font-size:1.05em}
-.caso-texto{display:block;margin:0}
+/* v15c: encima de cada captura, solo la suma de consultas: número grande (Anton, Sapphire) + «consultas» (script, Rose). Sin cajas. */
+.caso-consultas{display:flex;align-items:baseline;gap:.22em;margin:0 0 10px;line-height:1}
+.caso-n{font-family:var(--poster);font-weight:400;font-size:clamp(3.1rem,6vw,4.1rem);line-height:.9;letter-spacing:.005em;color:var(--sapphire)}
+.caso-palabra{font-family:var(--script);font-size:clamp(1.9rem,3.4vw,2.35rem);line-height:1;color:var(--rose);transform:rotate(-4deg);display:inline-block}
 .nota-casos{font-size:.85rem;text-align:center;margin:6px 0 18px}
 @media (min-width:720px){.grid-casos{column-count:2}}
 @media (min-width:980px){.grid-casos{column-count:3}}
@@ -316,7 +316,7 @@ p{margin:0 0 1em}
   .carrusel-pista,.carrusel-puntos{display:none}
 }
 
-/* ===== 10 · Consultoría o diagnóstico: banda Sapphire; las fotos de videollamada van SOLO acá ===== */
+/* ===== 10 · Consultoría: banda Sapphire; la foto de videollamada va SOLO acá ===== */
 .consultoria{background:var(--sapphire);color:var(--blanco);position:relative;overflow:hidden}
 .consultoria h2,.consultoria h3,.consultoria a:not(.btn){color:var(--blanco)}
 .consultoria-grid{display:grid;gap:32px;align-items:center;position:relative}
@@ -329,7 +329,10 @@ p{margin:0 0 1em}
 .consultoria .ph{display:inline-block;line-height:1.5}
 .consultoria .btn:focus-visible{outline-color:var(--blanco)}
 .flor-banda{position:absolute;left:-8%;top:50%;width:min(42vw,420px);aspect-ratio:1;transform:translateY(-50%);color:var(--blanco);opacity:.12;pointer-events:none}
-.galeria-llamadas{display:grid;gap:18px;grid-template-columns:1fr 1fr;max-width:620px;width:100%;margin:0 auto}
+/* v15c: una sola foto (img/consultoria-llamada), centrada y del ancho de una columna cómoda. */
+.galeria-llamadas{display:grid;gap:18px;grid-template-columns:1fr;max-width:440px;width:100%;margin:0 auto}
+.consultoria-nota{margin:18px 0 0;font-size:.92rem;opacity:.92}
+.consultoria-nota a{text-decoration:underline;text-underline-offset:3px}
 .llamada{margin:0}
 .llamada-ventana{background:#1d1d1d;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 16px 32px rgba(5,25,70,.3)}
 .llamada-barra{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#2a2a2a;color:var(--blanco)}
@@ -347,15 +350,8 @@ p{margin:0 0 1em}
 .faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.5rem;color:var(--sapphire)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding-bottom:14px}
-.faq-nota{max-width:780px;margin:20px auto 0}
-.faq-nota .ph{display:inline-block;font-size:.85rem}
 
 /* ===== 12 · Cierre ===== */
-.cierre-grid{display:grid;gap:28px;align-items:center}
-.cierre-foto{margin:0;aspect-ratio:4/5;max-width:460px;width:100%;border-radius:var(--radio-bloque);overflow:hidden;background:var(--crema-2);position:relative;box-shadow:0 18px 40px rgba(19,85,178,.08)}
-.cierre-foto picture,.cierre-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-.cierre-texto{font-family:var(--display);font-weight:800;font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.22;letter-spacing:-.03em;margin:0 0 26px;max-width:22em}
-@media (min-width:720px){.cierre-grid{grid-template-columns:.85fr 1.15fr;gap:48px}.cierre-foto{max-width:none}}
 
 /* ===== 13 · Formulario en VISTA APARTE. Sin ?plan= / ?formulario / #formulario la sección no se ve; con eso, el body pasa a
    .vista-formulario: se ocultan la landing, el pie, el menú y los botones de la cabecera, y queda solo el formulario. ===== */
@@ -577,33 +573,6 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
   </div>
 </section>
 
-<section class="seccion suave" id="para-vos">
-  <div class="contenedor">
-    <div class="pv-grid">
-      <div class="pv-col">
-        <h2>Esto es para vos si:</h2>
-        <ul class="lista-pv lista-si">
-          <li>querés escalar tus ventas;</li>
-          <li>querés empezar a publicitar en Meta;</li>
-          <li>querés vender mucho más por redes y que esas redes en las que tanto te esforzás conviertan;</li>
-          <li>querés números claros y un plan, no un golpe de suerte.</li>
-        </ul>
-      </div>
-      <div class="pv-col">
-        <h3>No es para vos si:</h3>
-        <ul class="lista-pv lista-no">
-          <li>todavía no sabés qué producto vender (sin producto no hay venta);</li>
-          <li>no tenés el Instagram más o menos en orden: ni publicaciones, ni material, ni producción hechos;</li>
-          <li>no sabés qué es la inversión en pauta publicitaria, o sea, lo que ponés en anuncios aparte de mi honorario;</li>
-          <li>no tenés tus contraseñas y tu Instagram organizados;</li>
-          <li>la digitalización no va a ser una prioridad para vos.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="centro pv-cta"><a class="btn btn-primario" href="?formulario">Quiero empezar</a></p>
-  </div>
-</section>
-
 <section class="seccion" id="clientes">
   <div class="contenedor">
     <h2>Clientes con quienes trabajo hace más de un año</h2>
@@ -626,7 +595,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 
     <div class="grid-casos" id="casos">
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Inmobiliaria · 1–30 de noviembre de 2026</span><span class="caso-texto">Suma de los 5 conjuntos de anuncios que se ven en la captura, del 1 al 30 de noviembre: 89 + 64 + 29 + 10 + 18 conversaciones iniciadas. La cuenta está en dólares.</span></figcaption>
+        <p class="caso-consultas"><b class="caso-n">210</b> <span class="caso-palabra">consultas</span></p>
         <a class="caso-zoom" href="img/caso-inmo-conjuntos.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-inmo-conjuntos.webp">
@@ -634,7 +603,6 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Inmobiliaria · 9 de noviembre al 6 de diciembre de 2026</span><span class="caso-texto">Alcance de 86,5 mil cuentas en Instagram y 569 seguidores en el período. Incluye contenido orgánico y anuncios.</span></figcaption>
         <a class="caso-zoom" href="img/caso-inmo-instagram.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-inmo-instagram.webp">
@@ -642,7 +610,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Consultora de salud · anuncio activo desde el 9 de julio de 2026</span><span class="caso-texto">Costo por consulta: $498,79 · 25,5 mil visualizaciones · $36.910,62 invertidos (pesos).</span></figcaption>
+        <p class="caso-consultas"><b class="caso-n">74</b> <span class="caso-palabra">consultas</span></p>
         <a class="caso-zoom" href="img/caso-salud-anuncio.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-salud-anuncio.webp">
@@ -650,7 +618,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Salud (ATM) · anuncio activo desde el 13 de noviembre de 2026</span><span class="caso-texto">Costo por consulta: $574,26 · 22,1 mil visualizaciones · $40.772,22 invertidos (pesos).</span></figcaption>
+        <p class="caso-consultas"><b class="caso-n">71</b> <span class="caso-palabra">consultas</span></p>
         <a class="caso-zoom" href="img/caso-atm-anuncio.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-atm-anuncio.webp">
@@ -658,7 +626,6 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Salud (ATM) · 7 de noviembre al 6 de diciembre de 2026</span><span class="caso-texto">67 mil de alcance en Instagram, 2.299 interacciones y 416 seguidores en el período.</span></figcaption>
         <a class="caso-zoom" href="img/caso-atm-cuenta.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-atm-cuenta.webp">
@@ -666,7 +633,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Inmobiliaria · <span class="ph">[período a confirmar]</span></span><span class="caso-texto">85 contactos nuevos y 100 % de tasa de respuesta; 130,2 mil visualizaciones.</span></figcaption>
+        <p class="caso-consultas"><b class="caso-n">88</b> <span class="caso-palabra">consultas</span></p>
         <a class="caso-zoom" href="img/caso-inmo-cuenta.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-inmo-cuenta.webp">
@@ -674,7 +641,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
       <figure class="caso">
-        <figcaption><span class="caso-rubro">Cuenta publicitaria · noviembre de 2026</span><span class="caso-texto">Suma de las 5 campañas con resultados visibles en la captura: 131 + 22 + 112 + 128 + 79 conversaciones iniciadas (1–30 de noviembre). Los nombres de las campañas están desenfocados.</span></figcaption>
+        <p class="caso-consultas"><b class="caso-n">472</b> <span class="caso-palabra">consultas</span></p>
         <a class="caso-zoom" href="img/caso-cuenta-campanas.jpg" target="_blank" rel="noopener" aria-label="Abrir la captura completa en una pestaña nueva">
           <picture>
           <source type="image/webp" srcset="img/caso-cuenta-campanas.webp">
@@ -682,7 +649,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         </picture></a>
       </figure>
     </div>
-    <p class="nota-casos">Los montos están en pesos argentinos salvo donde diga US$. Capturas reales de Meta, con nombres desenfocados.</p>
+    <p class="nota-casos">Capturas reales de Meta, con nombres desenfocados.</p>
     <p class="centro"><a class="btn btn-primario" href="?formulario">Quiero empezar</a></p>
   </div>
 </section>
@@ -795,17 +762,17 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
   </div>
   <div class="contenedor consultoria-grid">
     <div class="consultoria-texto" id="plan-consultoria">
-      <h2>Consultoría o diagnóstico</h2>
-      <p>Hacemos un análisis profundo de tu negocio en lo operativo, el marketing y las ventas, y del producto si hace falta (un análisis de las 4P).</p>
+      <h2>Consultoría</h2>
+      <p>Es para tu negocio en general, cuando todavía no tenés casi nada armado: no sabés bien qué vender, no sabés por qué no vendés o no sabés por dónde empezar. Es el paso previo a los anuncios: ordenamos todo tu negocio y armamos el camino para llegar a tenerlos.</p>
       <h3>Te llevás:</h3>
       <ul class="lista-blanca">
-        <li>una devolución de por dónde empezar;</li>
-        <li>un camino claro, paso a paso, para monetizar;</li>
-        <li>entregables paso a paso.</li>
+        <li>tu negocio organizado: qué vendés, a quién y cómo;</li>
+        <li>una devolución de por qué hoy no vendés y por dónde empezar;</li>
+        <li>un paso a paso de qué hacer para llegar a tener anuncios.</li>
       </ul>
-      <p class="consultoria-precio"><b>Precio:</b> <span class="ph" id="precio-consultoria">[DATO A CONFIRMAR CON GALA: precio de la consultoría o diagnóstico]</span></p>
+      <p class="consultoria-precio"><b>Precio:</b> <span class="ph" id="precio-consultoria">[DATO A CONFIRMAR CON GALA: precio de la consultoría]</span></p>
       <a class="btn btn-blanco" href="?plan=consultoria" data-plan-interes="consultoria">Quiero la consultoría</a>
-      <p class="nota"><span class="ph">[DATO A CONFIRMAR CON GALA: ¿«consultoría» y «diagnóstico» son el mismo servicio? ¿Qué nombre va en la web?]</span></p>
+      <p class="nota consultoria-nota">¿Ya tenés anuncios en Meta y querés revisar tu cuenta publicitaria? Eso es la <a href="#plan-auditoria">Auditoría</a>.</p>
     </div>
     <div class="galeria-llamadas">
       <figure class="llamada">
@@ -814,23 +781,39 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
           <div class="llamada-pantalla">
             <picture>
               <source type="image/webp" srcset="img/consultoria-llamada.webp">
-              <img src="img/consultoria-llamada.jpg" width="1179" height="1474" alt="Gala en una llamada de consultoría" loading="lazy" decoding="async">
-            </picture>
-          </div>
-        </div>
-      </figure>
-      <figure class="llamada">
-        <div class="llamada-ventana">
-          <div class="llamada-barra"><span class="llamada-punto" aria-hidden="true"></span><span class="llamada-estado">En vivo</span></div>
-          <div class="llamada-pantalla">
-            <picture>
-              <source type="image/webp" srcset="img/consultorias-2.webp">
-              <img src="img/consultorias-2.jpg" width="864" height="1080" alt="Videollamada de consultoría: Gala y el grupo en la pantalla" loading="lazy" decoding="async">
+              <img src="img/consultoria-llamada.jpg" width="1179" height="1474" alt="Gala hablando en una videollamada de consultoría" loading="lazy" decoding="async">
             </picture>
           </div>
         </div>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="seccion suave" id="para-vos">
+  <div class="contenedor">
+    <div class="pv-grid">
+      <div class="pv-col">
+        <h2>Esto es para vos si:</h2>
+        <ul class="lista-pv lista-si">
+          <li>querés escalar tus ventas;</li>
+          <li>querés empezar a publicitar en Meta;</li>
+          <li>querés vender mucho más por redes y que esas redes en las que tanto te esforzás conviertan;</li>
+          <li>querés números claros y un plan, no un golpe de suerte.</li>
+        </ul>
+      </div>
+      <div class="pv-col">
+        <h3>No es para vos si:</h3>
+        <ul class="lista-pv lista-no">
+          <li>todavía no sabés qué producto vender (sin producto no hay venta);</li>
+          <li>no tenés el Instagram más o menos en orden: ni publicaciones, ni material, ni producción hechos;</li>
+          <li>no sabés qué es la inversión en pauta publicitaria, o sea, lo que ponés en anuncios aparte de mi honorario;</li>
+          <li>no tenés tus contraseñas y tu Instagram organizados;</li>
+          <li>la digitalización no va a ser una prioridad para vos.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="centro pv-cta"><a class="btn btn-primario" href="?formulario">Quiero empezar</a></p>
   </div>
 </section>
 
@@ -844,23 +827,6 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <details><summary>¿Para quién es el Plan Optimización?</summary><p>Para quien quiere mejores resultados, quiere probar nuevas estrategias, o invirtió mucho sin saber en qué servía esa plata y necesita a alguien con experiencia para escalar.</p></details>
       <details><summary>¿Qué necesito para trabajar con vos?</summary><p>Tener tu Instagram en orden.</p></details>
       <details><summary>¿Qué es la llamada de diagnóstico?</summary><p>Es una llamada de 30 a 45 minutos que viene después del formulario. Te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí.</p></details>
-    </div>
-    <p class="faq-nota"><span class="ph">[DATO A CONFIRMAR CON GALA: ¿siguen «¿Cuánto salen los planes?» y «¿Hacés el diseño y las publicaciones?», que no contradicen lo nuevo?]</span></p>
-  </div>
-</section>
-
-<section class="seccion suave" id="cierre">
-  <div class="contenedor cierre-grid">
-    <figure class="cierre-foto">
-      <picture>
-        <source type="image/webp" srcset="img/cierre.webp">
-        <img src="img/cierre.jpg" width="864" height="1080" alt="Gala frente a la notebook, concentrada, con la ciudad de fondo" loading="lazy" decoding="async">
-      </picture>
-    </figure>
-    <div>
-      <h2 class="sr-only">Quiero empezar</h2>
-      <p class="cierre-texto">Contame en qué momento estás. Después, una llamada de 30 a 45 minutos: te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí.</p>
-      <a class="btn btn-primario" href="?formulario">Quiero empezar</a>
     </div>
   </div>
 </section>
@@ -913,7 +879,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 
 <footer>
   <div class="contenedor">
-    <p>© 2026 Gala Haschisch · <a href="https://www.instagram.com/gala.emprendeia" target="_blank" rel="noopener">@gala.emprendeia</a></p>
+    <p>© 2026 Gala Haschisch · <a href="https://www.instagram.com/gala.emprendeia" target="_blank" rel="noopener">@gala.emprendeia</a> · <a href="mailto:galahaschisch@gmail.com">galahaschisch@gmail.com</a></p>
     <p>Marketing de resultados · Pauta publicitaria · IA</p>
     <p>Los precios están en pesos argentinos. La inversión en pauta va aparte.</p>
     <p><a class="enlace-pendiente">Política de privacidad</a> <span class="ph">[DATO A CONFIRMAR CON GALA: texto de la política de privacidad]</span></p>
@@ -962,7 +928,7 @@ var REGLAS = {
   // 0 = no hay tipo cargado; las opciones en USD se muestran como «equivalente a $… ARS».
   tipoCambioARS: 0,
   planes: {
-    consultoria: { id: 'consultoria', nombre: 'Consultoría o diagnóstico', precio: '[PRECIO CONSULTORÍA]', periodo: '', tagPrecio: 'precio pendiente' },
+    consultoria: { id: 'consultoria', nombre: 'Consultoría', precio: '[PRECIO CONSULTORÍA]', periodo: '', tagPrecio: 'precio pendiente' },
     basico: { id: 'basico', nombre: 'Plan Básico', precio: 349000, periodo: '/mes', tagPrecio: '' },
     optimizacion: { id: 'optimizacion', nombre: 'Plan Optimización', precio: 512000, periodo: '/mes', tagPrecio: '' },
     auditoria: { id: 'auditoria', nombre: 'Auditoría en llamada de 1 h 30', precio: 253000, periodo: '', tagPrecio: 'pago único' },
@@ -1088,7 +1054,7 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
 (function () {
   'use strict';
   var PLANES_INTERES = [
-    { v: 'consultoria', t: 'Consultoría o diagnóstico' },
+    { v: 'consultoria', t: 'Consultoría' },
     { v: 'basico', t: 'Plan Básico' },
     { v: 'optimizacion', t: 'Plan Optimización' },
     { v: 'auditoria', t: 'Auditoría en llamada de 1 h 30' },
@@ -1425,12 +1391,13 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     });
   }
 
-  // Botón flotante (celular): se ve fuera del hero y del cierre (que ya tienen su botón). En la vista formulario lo oculta el CSS.
-  var flot = document.getElementById('cta-flotante'), hero = document.getElementById('inicio'), cierre = document.getElementById('cierre');
+  // Botón flotante (celular): se ve fuera del hero (que ya tiene su botón) y se esconde al llegar al pie (v15c: sin sección de cierre,
+  // la página termina en las preguntas y el pie; así no tapa el mail ni la política). En la vista formulario lo oculta el CSS.
+  var flot = document.getElementById('cta-flotante'), hero = document.getElementById('inicio'), pie = document.querySelector('footer');
   if ('IntersectionObserver' in window) {
-    var vis = { hero: true, cierre: false };
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === hero ? 'hero' : 'cierre'] = e.isIntersecting; }); flot.classList.toggle('visible', !vis.hero && !vis.cierre); });
-    io.observe(hero); io.observe(cierre);
+    var vis = { hero: true, pie: false };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === hero ? 'hero' : 'pie'] = e.isIntersecting; }); flot.classList.toggle('visible', !vis.hero && !vis.pie); });
+    io.observe(hero); io.observe(pie);
   }
 
   // v10: en celular (<720px) el botón flotante se esconde mientras se superpondría con alguna foto.
