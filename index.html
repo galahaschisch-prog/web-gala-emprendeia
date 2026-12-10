@@ -360,7 +360,12 @@ p{margin:0 0 1em}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding-bottom:14px}
 
-/* ===== 12 · Cierre ===== */
+/* ===== 12 · Agenda final (v15h): después de las preguntas y antes del pie. Tarjeta blanca sobre crema, botón Sapphire, raya Rose chica. ===== */
+.agenda-final{max-width:640px;margin:0 auto;background:var(--blanco);border:1px solid var(--line);border-radius:var(--radio-bloque);padding:40px 22px;text-align:center}
+.agenda-final::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--rose);margin:0 auto 18px}
+.agenda-final h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0}
+.agenda-final p{margin:12px 0 26px}
+@media (min-width:720px){.agenda-final{padding:52px 48px}}
 
 /* ===== 13 · Formulario en VISTA APARTE. Sin ?plan= / ?formulario / #formulario la sección no se ve; con eso, el body pasa a
    .vista-formulario: se ocultan la landing, el pie, el menú y los botones de la cabecera, y queda solo el formulario. ===== */
@@ -858,7 +863,17 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <details><summary>¿Cuándo veo resultados?</summary><p>Apenas se prenden los anuncios empiezan a verse consultas, ventas, gente en la web y movimiento.</p></details>
       <details><summary>¿Para quién es el Plan Optimización?</summary><p>Para quien quiere mejores resultados, quiere probar nuevas estrategias, o invirtió mucho sin saber en qué servía esa plata y necesita a alguien con experiencia para escalar.</p></details>
       <details><summary>¿Qué necesito para trabajar con vos?</summary><p>Tener tu Instagram en orden.</p></details>
-      <details><summary>¿Qué es la llamada de diagnóstico?</summary><p>Es una llamada de 30 a 45 minutos que viene después del formulario. Te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí.</p></details>
+      <details><summary>¿Qué es la llamada de diagnóstico?</summary><p>Es una llamada de 30 minutos por Google Meet que viene después del formulario. Te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="agenda" aria-labelledby="agenda-titulo">
+  <div class="contenedor">
+    <div class="agenda-final">
+      <h2 id="agenda-titulo">Agendá tu llamada de diagnóstico</h2>
+      <p>Es una llamada de 30 minutos por Google Meet.</p>
+      <a class="btn btn-primario" id="btn-agenda-final" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ08Cg4G2svJ1wFeJEDyd26gvxw15c_Fs0gHQZHkmvGbffBXbhCOt9WQoGsBKKKX1ug7sK3Z0X_t" target="_blank" rel="noopener">Agendar llamada<span class="sr-only"> (se abre en otra pestaña)</span></a>
     </div>
   </div>
 </section>
@@ -868,7 +883,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
     <a class="volver js-volver" href="./">← Volver a la web</a>
     <div class="centro">
       <h2>Quiero empezar</h2>
-      <p class="sub">Son pocas preguntas. Con lo que me cuentes veo qué plan te conviene y podés agendar una llamada de diagnóstico de 30 a 45 minutos en mi calendario.</p>
+      <p class="sub">Son pocas preguntas. Con lo que me cuentes veo qué plan te conviene y podés agendar una llamada de diagnóstico de 30 minutos en mi calendario.</p>
     </div>
     <div class="form-caja">
       <form id="form-filtro" novalidate>
@@ -886,13 +901,12 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <div class="resultado" id="res-calificado" aria-live="polite">
         <h3 class="res-titulo">Por lo que me contás, lo que mejor te puede servir es <span class="plan-rec" id="plan-nombre-ok"></span>.</h3>
         <p class="nota" id="nota-plan-interes" hidden></p>
-        <p>En la llamada de diagnóstico, de 30 a 45 minutos, te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí. Elegí el día y el horario que te quede cómodo: te llega la invitación con el link de Meet.</p>
+        <p>En la llamada de diagnóstico, de 30 minutos por Google Meet, te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí. Elegí el día y el horario que te quede cómodo: te llega la invitación con el link de Meet.</p>
         <!-- v15: la agenda (programa de citas de Google Calendar, CONFIG.agendaUrl) se muestra acá directo, embebida si CONFIG.agendaEmbebida. -->
         <div class="agenda-marco" id="agenda-marco"></div>
         <a class="btn btn-primario" id="btn-agenda" href="#" target="_blank" rel="noopener">Elegir horario</a>
         <!-- Texto «después de agendar» del Guionista. La agenda de Google Calendar no avisa a esta página cuándo se reservó, así que queda oculto. -->
         <p class="gracias-agenda" id="gracias-agenda" hidden>¡Gracias, <span class="js-nombre"></span>! Quedó agendada tu llamada. Te escribo por WhatsApp para recordártela.</p>
-        <p class="aviso-maqueta" id="aviso-agenda"></p>
       </div>
 
       <div class="resultado" id="res-no-calificado" aria-live="polite">
@@ -965,7 +979,8 @@ var CONFIG = Object.assign({
   // URL de la app web de Apps Script (apps-script/Codigo.gs implementado con la cuenta de Gala). Vacío = modo maqueta (no guarda en la planilla).
   endpoint: '',
   // URL del programa de citas de Google Calendar (llamada de diagnóstico). Si califica, la agenda se muestra directo en la pantalla de resultado.
-  agendaUrl: '',
+  // v15h: programa de citas de Gala (llamada de diagnóstico de 30 min por Meet). Se embebe bien: Google no bloquea el iframe.
+  agendaUrl: 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ08Cg4G2svJ1wFeJEDyd26gvxw15c_Fs0gHQZHkmvGbffBXbhCOt9WQoGsBKKKX1ug7sK3Z0X_t',
   agendaEmbebida: true,
   // Píxel de Meta: pegá acá el ID numérico (Administrador de eventos → Orígenes de datos → tu píxel → «ID del píxel»).
   // Vacío = no se carga nada de Meta. Con ID, dispara: PageView al cargar cualquier vista · ViewContent al abrir la vista del
@@ -1462,10 +1477,10 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
   }
 
   function prepararAgenda() {
-    var marco = document.getElementById('agenda-marco'), btn = document.getElementById('btn-agenda'), aviso = document.getElementById('aviso-agenda');
+    var marco = document.getElementById('agenda-marco'), btn = document.getElementById('btn-agenda');
+    // v15h: sin URL no se muestra marcador amarillo: se ocultan el marco y el botón.
     if (!CONFIG.agendaUrl) {
-      marco.innerHTML = '<span class="ph-bloque">[Programa de citas de Google Calendar · Gala pega la URL en CONFIG.agendaUrl]<br><small>Llamadas de diagnóstico de 30 a 45 minutos, con link de Meet</small></span>';
-      btn.href = '#'; aviso.textContent = 'Falta pegar el link de la agenda en CONFIG.agendaUrl.';
+      marco.style.display = 'none'; btn.hidden = true;
     } else {
       btn.href = CONFIG.agendaUrl;
       if (CONFIG.agendaEmbebida) { var f = document.createElement('iframe'); f.src = CONFIG.agendaUrl; f.title = 'Elegí tu horario'; f.loading = 'lazy'; marco.appendChild(f); }
@@ -1480,12 +1495,13 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
 
   // Botón flotante (celular): «Ver planes» → #planes (scroll suave por CSS; sin animación con prefers-reduced-motion).
   // Se ve fuera del hero (que ya tiene su botón), se esconde al llegar al pie (v15c: así no tapa el mail ni la política) y,
-  // v15g, mientras #planes está en pantalla (ya estás ahí y no tapa los botones de las tarjetas). En las vistas aparte lo oculta el CSS.
-  var flot = document.getElementById('cta-flotante'), hero = document.getElementById('inicio'), pie = document.querySelector('footer'), secPlanes = document.getElementById('planes');
+  // v15g, mientras #planes está en pantalla (ya estás ahí y no tapa los botones de las tarjetas). v15h: también mientras «Agendar llamada»
+  // (#agenda) está en pantalla, así no lo tapa. En las vistas aparte lo oculta el CSS.
+  var flot = document.getElementById('cta-flotante'), hero = document.getElementById('inicio'), pie = document.querySelector('footer'), secPlanes = document.getElementById('planes'), btnAgendaFinal = document.getElementById('btn-agenda-final');
   if ('IntersectionObserver' in window) {
-    var vis = { hero: true, pie: false, planes: false };
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === hero ? 'hero' : (e.target === pie ? 'pie' : 'planes')] = e.isIntersecting; }); flot.classList.toggle('visible', !vis.hero && !vis.pie && !vis.planes); });
-    io.observe(hero); io.observe(pie); io.observe(secPlanes);
+    var vis = { inicio: true, pie: false, planes: false, 'btn-agenda-final': false };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === pie ? 'pie' : e.target.id] = e.isIntersecting; }); flot.classList.toggle('visible', !vis.inicio && !vis.pie && !vis.planes && !vis['btn-agenda-final']); });
+    io.observe(hero); io.observe(pie); io.observe(secPlanes); io.observe(btnAgendaFinal);
   }
 
   // v10: en celular (<720px) el botón flotante se esconde mientras se superpondría con alguna foto.
