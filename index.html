@@ -307,7 +307,7 @@ p{margin:0 0 1em}
 .plan li{padding:3px 0 3px 1.1em;position:relative;line-height:1.5}
 .plan li::before{content:"—";position:absolute;left:0;color:var(--sapphire);font-weight:700}
 .plan .ph{display:inline-block;font-size:.85rem;line-height:1.5}
-.precio{padding:14px 0 16px;border-top:1px solid var(--line)}
+.precio{padding:14px 0 16px;border-top:1px solid var(--line);position:relative} /* v15i: ancla los .sr-only dentro del carrusel (si no, desbordan la página en celular) */
 .monto{font-family:var(--display);font-size:2.05rem;font-weight:800;color:var(--sapphire);letter-spacing:-.04em;line-height:1.1}
 .periodo{font-weight:700;font-size:1rem}
 .nw{white-space:nowrap}
@@ -319,6 +319,17 @@ p{margin:0 0 1em}
 .carrusel-puntos button[aria-current="true"]{background:var(--sapphire)}
 .carrusel-puntos button:focus-visible{outline:3px solid var(--sapphire);outline-offset:3px}
 .letra-chica{font-size:.9rem;margin:22px 0 0;text-align:center}
+/* v15i: oferta de diciembre (gancho: precio anterior = precio de hoy / 0,75). Oculta por defecto; el script de CONFIG pone
+   html.oferta-activa mientras CONFIG.ofertaFin no venció. Sin JS se ven solo los precios de hoy. Sin contadores ni cupos. */
+html:not(.oferta-activa) .oferta{display:none!important}
+.oferta-badge{display:inline-block;background:var(--sapphire);color:var(--blanco);font-size:.74rem;font-weight:800;letter-spacing:.08em;line-height:1.2;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.oferta-franja{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;width:fit-content;max-width:100%;margin:16px auto 0;
+  background:var(--fairy);color:var(--sapphire);border:1px solid var(--rose);border-radius:16px;padding:10px 18px;font-size:.98rem;line-height:1.35;text-align:center}
+.oferta-franja b{font-weight:800}
+.oferta-franja--izq{margin:22px 0 4px;justify-content:flex-start;text-align:left}
+.oferta-antes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 4px}
+.oferta-antes s,.consultoria-precio s{font-weight:700;font-size:1.02rem;text-decoration-thickness:2px;text-decoration-color:var(--rose);opacity:.78}
+.consultoria-precio s{opacity:.85;margin-right:4px}
 @media (min-width:980px){
   .grid-planes{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;column-gap:22px;margin:30px 0 0;padding:0;overflow:visible;scroll-snap-type:none}
   .carrusel-pista,.carrusel-puntos{display:none}
@@ -337,6 +348,7 @@ p{margin:0 0 1em}
 .consultoria-monto{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
 .consultoria .ph{display:inline-block;line-height:1.5}
 .consultoria .btn:focus-visible{outline-color:var(--blanco)}
+.consultoria .oferta-franja{color:var(--sapphire)}
 .flor-banda{position:absolute;left:-8%;top:50%;width:min(42vw,420px);aspect-ratio:1;transform:translateY(-50%);color:var(--blanco);opacity:.12;pointer-events:none}
 /* v15c: una sola foto (img/consultoria-llamada), centrada y del ancho de una columna cómoda. */
 .galeria-llamadas{display:grid;gap:18px;grid-template-columns:1fr;max-width:440px;width:100%;margin:0 auto}
@@ -415,7 +427,6 @@ body.vista-formulario .menu,body.vista-formulario .nav .btn{display:none!importa
 .resultado{display:none;text-align:center}
 .resultado.activo{display:block}
 .res-titulo{font-size:1.35rem;line-height:1.3}
-.resultado .plan-rec{display:block;font-family:var(--display);font-size:1.6rem;font-weight:800;color:var(--sapphire);margin:8px 0 4px;letter-spacing:-.03em}
 .nota{font-size:.92rem;margin-top:18px}
 .gracias-agenda{font-weight:700;margin-top:14px}
 .agenda-marco{margin:18px 0;border-radius:var(--radio-bloque);overflow:hidden;border:1px solid var(--line)}
@@ -741,13 +752,15 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 <section class="seccion suave" id="planes">
   <div class="contenedor">
     <h2 class="centro">Empecemos a trabajar</h2>
+    <!-- v15i: oferta de diciembre (CONFIG.ofertaFin). Todo lo que tiene .oferta se oculta solo cuando vence o sin JS. -->
+    <p class="oferta oferta-franja"><span class="oferta-badge">25% OFF</span> <span class="oferta-texto"><b>Oferta de diciembre</b> · <span class="nw">válida hasta el 10 de enero</span></span></p>
     <p class="carrusel-pista" id="carrusel-pista" aria-hidden="true">Deslizá para ver los 3 planes →</p>
     <div class="grid-planes" id="carrusel-planes" role="region" aria-label="Planes (deslizá para ver los 3)" tabindex="0">
       <article class="plan" id="plan-basico">
         <h3 data-fila="nombre">Plan Básico</h3>
         <div class="fila" data-fila="para-quien"><small>Para quién es</small><p>Para quien arranca de cero en Meta Ads.</p></div>
         <div class="fila" data-fila="incluye"><small>Incluye</small><ul><li>auditoría y análisis de qué vendés;</li><li>estrategia de marca y de anuncios;</li><li>guiones o asesoramiento para crear los videos nuevos que necesitan los anuncios.</li></ul></div>
-        <div class="precio" data-fila="precio"><small>Precio</small><span class="monto">$349.000</span> <span class="periodo">por mes</span></div>
+        <div class="precio" data-fila="precio"><small>Precio</small><p class="oferta oferta-antes"><s><span class="sr-only">Precio anterior: </span>$465.000</s> <span class="oferta-badge">25% OFF</span></p><span class="sr-only oferta">Precio de hoy: </span><span class="monto">$349.000</span> <span class="periodo">por mes</span></div>
         <div class="fila-boton" data-fila="boton"><a class="btn btn-primario" href="?plan=basico" data-plan-interes="basico">Quiero el Plan Básico</a></div>
       </article>
 
@@ -755,7 +768,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         <h3 data-fila="nombre">Plan Optimización</h3>
         <div class="fila" data-fila="para-quien"><small>Para quién es</small><p>Para quien quiere mejores resultados, probar estrategias nuevas, o invirtió sin saber en qué servía esa plata y necesita a alguien con experiencia para escalar.</p></div>
         <div class="fila" data-fila="incluye"><small>Incluye</small><ul><li>análisis de métricas y diagnóstico de la cuenta;</li><li>optimización de las campañas y de la cuenta;</li><li>que tu presupuesto rinda más, con una especialista en Meta.</li></ul></div>
-        <div class="precio" data-fila="precio"><small>Precio</small><span class="monto">$512.000</span> <span class="periodo">por mes</span></div>
+        <div class="precio" data-fila="precio"><small>Precio</small><p class="oferta oferta-antes"><s><span class="sr-only">Precio anterior: </span>$683.000</s> <span class="oferta-badge">25% OFF</span></p><span class="sr-only oferta">Precio de hoy: </span><span class="monto">$512.000</span> <span class="periodo">por mes</span></div>
         <div class="fila-boton" data-fila="boton"><a class="btn btn-primario" href="?plan=optimizacion" data-plan-interes="optimizacion">Quiero el Plan Optimización</a></div>
       </article>
 
@@ -763,7 +776,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         <h3 data-fila="nombre">Auditoría en llamada de <span class="nw">1 h 30</span></h3>
         <div class="fila" data-fila="para-quien"><small>Para quién es</small><p>Para quien tiene su cuenta publicitaria hace meses y no sabe por qué no logra escalar.</p></div>
         <div class="fila" data-fila="incluye"><small>Incluye</small><ul><li>una sola llamada de 1 h 30, donde te explico qué haríamos para mejorar y cómo aplicarlo;</li><li>un entregable con el paso a paso de lo que hay que hacer.</li></ul></div>
-        <div class="precio" data-fila="precio"><small>Precio</small><span class="monto">$253.000</span><p class="precio-detalle">Pago único, no mensual.</p></div>
+        <div class="precio" data-fila="precio"><small>Precio</small><p class="oferta oferta-antes"><s><span class="sr-only">Precio anterior: </span>$337.000</s> <span class="oferta-badge">25% OFF</span></p><span class="sr-only oferta">Precio de hoy: </span><span class="monto">$253.000</span><p class="precio-detalle">Pago único, no mensual.</p></div>
         <div class="fila-boton" data-fila="boton"><a class="btn btn-primario" href="?plan=auditoria" data-plan-interes="auditoria">Quiero la auditoría</a></div>
       </article>
     </div>
@@ -800,7 +813,8 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         <li>una devolución de por qué hoy no vendés y por dónde empezar;</li>
         <li>un paso a paso de qué hacer para llegar a tener anuncios.</li>
       </ul>
-      <p class="consultoria-precio"><b>Precio:</b> <span class="consultoria-monto" id="precio-consultoria">$187.000</span></p>
+      <p class="oferta oferta-franja oferta-franja--izq"><span class="oferta-badge">25% OFF</span> <span class="oferta-texto"><b>Oferta de diciembre</b> · <span class="nw">válida hasta el 10 de enero</span></span></p>
+      <p class="consultoria-precio"><b>Precio:</b> <s class="oferta"><span class="sr-only">Precio anterior: </span>$249.000</s> <span class="sr-only oferta">Precio de hoy: </span><span class="consultoria-monto" id="precio-consultoria">$187.000</span></p>
       <a class="btn btn-blanco" href="?plan=consultoria" data-plan-interes="consultoria">Quiero la consultoría</a>
       <p class="nota consultoria-nota">¿Ya tenés anuncios en Meta y querés revisar tu cuenta publicitaria? Eso es la <a href="#plan-auditoria">Auditoría</a>.</p>
     </div>
@@ -899,9 +913,9 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       </form>
 
       <div class="resultado" id="res-calificado" aria-live="polite">
-        <h3 class="res-titulo">Por lo que me contás, lo que mejor te puede servir es <span class="plan-rec" id="plan-nombre-ok"></span>.</h3>
-        <p class="nota" id="nota-plan-interes" hidden></p>
-        <p>En la llamada de diagnóstico, de 30 minutos por Google Meet, te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí. Elegí el día y el horario que te quede cómodo: te llega la invitación con el link de Meet.</p>
+        <!-- v15i: sin recomendación de plan a la vista (Gala la dice en la llamada; recomendar() se sigue guardando en la planilla). -->
+        <h3 class="res-titulo">Elegí un horario para tu llamada de diagnóstico</h3>
+        <p>Son 30 minutos por Google Meet: te digo exactamente qué necesitás y cómo te ayudaría, y si te sirve, arrancamos ahí. Elegí el día que te quede cómodo y te llega la invitación con el link de Meet.</p>
         <!-- v15: la agenda (programa de citas de Google Calendar, CONFIG.agendaUrl) se muestra acá directo, embebida si CONFIG.agendaEmbebida. -->
         <div class="agenda-marco" id="agenda-marco"></div>
         <a class="btn btn-primario" id="btn-agenda" href="#" target="_blank" rel="noopener">Elegir horario</a>
@@ -912,7 +926,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <div class="resultado" id="res-no-calificado" aria-live="polite">
         <p><span class="ph">[DATO A CONFIRMAR CON GALA: ¿el formulario filtra y no agenda a todos? El borrador anterior decía que sí. Si no filtra, esta pantalla no existe.]</span></p>
         <h3>Gracias, <span class="js-nombre"></span>.</h3>
-        <p>Por lo que me contás, hoy lo que mejor te puede servir es <b id="plan-nombre-no"></b>. Todavía no es el momento ideal para una llamada y prefiero no hacerte perder tiempo.</p>
+        <p>Todavía no es el momento ideal para una llamada y prefiero no hacerte perder tiempo.</p>
         <p>Cuando tu situación cambie, volvé a completar el formulario y lo vemos juntos.</p>
         <a class="btn btn-secundario js-volver" href="./">Volver al inicio</a>
       </div>
@@ -994,6 +1008,10 @@ var CONFIG = Object.assign({
   fotoHero: '', // URL o ruta de la foto de Gala para el fondo del hero
   // Estilo del titular del hero: 'a', 'b' o 'c' (para comparar sin tocar esto: agregá ?hero=a, ?hero=b o ?hero=c a la URL).
   heroVariante: 'c',
+  // v15i: oferta de diciembre (precio anterior tachado + «25% OFF»), en las 3 tarjetas de #planes y en #consultoria.
+  // Último día de la oferta, hora de Córdoba: se ve hasta el final de ese día y desde las 00:00 del día siguiente se oculta sola.
+  // '' = sin oferta. Para otra oferta, cambiá la fecha y los precios tachados en el HTML (y el texto «válida hasta el …»).
+  ofertaFin: '2027-01-10',
   // Preguntas filtro intercambiables: cambiá el orden, juntá o separá campos, o editá títulos.
   // No saques los campos que sirven para puntuar (momento, inversion, situacion, decisor, urgencia) ni los datos de contacto.
   // El paso que tiene 'plan_interes' es el que se saltea cuando la URL trae ?plan=… (el formulario arranca en el paso siguiente).
@@ -1004,6 +1022,14 @@ var CONFIG = Object.assign({
     { id: 'cierre', titulo: 'Para cuándo y tus datos', campos: ['urgencia', 'nombre', 'email', 'whatsapp', 'negocio', 'rubro', 'instagram_web', 'consentimiento'] }
   ]
 }, window.EMBUDO_CONFIG || {});
+// v15i: ¿la oferta sigue vigente? fin = 'AAAA-MM-DD' (último día, hora de Córdoba, UTC-3); vence a las 00:00 del día siguiente.
+function ofertaVigente(fin, ahora) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(fin || ''));
+  if (!m) return false;
+  var corte = Date.UTC(+m[1], +m[2] - 1, +m[3] + 1, 3); // 00:00 del día siguiente en Córdoba = 03:00 UTC
+  return (ahora == null ? Date.now() : +ahora) < corte;
+}
+if (ofertaVigente(CONFIG.ofertaFin)) document.documentElement.classList.add('oferta-activa');
 </script>
 <script>
 /*REGLAS-INICIO (no editar a mano en index.html ni en Codigo.gs: se edita src/reglas.js y se corre node tests/build.js) */
@@ -1454,18 +1480,7 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     var nombre = d.nombre.split(' ')[0];
     Array.prototype.forEach.call(document.querySelectorAll('.js-nombre'), function (s) { s.textContent = nombre; });
     var nombrePlan = (planDe(plan) && planDe(plan).nombre) || plan;
-    document.getElementById('plan-nombre-ok').textContent = nombrePlan;
-    document.getElementById('plan-nombre-no').textContent = nombrePlan;
-    var nota = document.getElementById('nota-plan-interes');
-    if (nota) {
-      var interes = d.plan_interes;
-      if (interes && interes !== 'no-se' && interes !== plan) {
-        nota.hidden = false;
-        nota.textContent = 'Marcaste «' + etiquetaPlanInteres(interes) + '». Según lo que contaste, el punto de partida que te corresponde es ' + nombrePlan + '. Lo vemos juntos en la llamada.';
-      } else {
-        nota.hidden = true; nota.textContent = '';
-      }
-    }
+    // v15i: el plan recomendado ya no se muestra a la persona (solo en el aviso de modo maqueta y en la planilla).
     var res = document.getElementById(calificado ? 'res-calificado' : 'res-no-calificado');
     res.classList.add('activo');
     document.body.setAttribute('data-resultado', calificado ? 'calificado' : 'no-calificado');
