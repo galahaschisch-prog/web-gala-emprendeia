@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Publicidad en Meta Ads y pauta publicitaria · Gala, trafficker y especialista en IA</title>
 <meta name="description" content="¿Por qué tus redes sociales no te generan consultas? Publicidad en Meta Ads para convertir el esfuerzo de tus redes en consultas y ventas. Conocé los planes.">
 <meta property="og:title" content="Publicidad en Meta Ads y pauta publicitaria · Gala, trafficker y especialista en IA">
 <meta property="og:description" content="¿Por qué tus redes sociales no te generan consultas? Publicidad en Meta Ads para convertir el esfuerzo de tus redes en consultas y ventas. Conocé los planes.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://galaemprendeia.com.ar/">
+<meta property="og:url" content="https://galaemprendeia.com.ar/">
+<meta property="og:image" content="https://galaemprendeia.com.ar/img/og-portada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Publicidad en Meta Ads y pauta publicitaria · Gala">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://galaemprendeia.com.ar/img/og-portada.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Yellowtail&display=swap" rel="stylesheet">
@@ -44,7 +52,6 @@ p{margin:0 0 1em}
 .centro .sub{margin-left:auto;margin-right:auto}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 #topbar{position:sticky;top:0;z-index:50;background:var(--crema)}
-.borrador{position:static;background:#fff3a6;color:#3a2a00;font-size:.82rem;text-align:center;padding:7px 12px;border-bottom:1px solid #e9d66b}
 .ph{background:#fff3a6;color:#3a2a00;border:1.5px dashed #c9a400;border-radius:6px;padding:1px 7px;font-weight:700;font-size:.92em}
 .ph-bloque{display:grid;place-items:center;background:#fff8c9;color:#3a2a00;border:2px dashed #c9a400;border-radius:16px;padding:18px 14px;font-weight:700;font-size:.95rem;text-align:center;min-height:140px}
 /* Botones: pastillas Sapphire, texto blanco (7.07:1). */
@@ -230,11 +237,32 @@ p{margin:0 0 1em}
 .pv-cta{margin-top:32px}
 @media (min-width:980px){.pv-grid{grid-template-columns:1fr 1fr;gap:56px}}
 
-/* ===== 4 · Clientes de más de un año (v15k: las capturas de WhatsApp de los 3 testimonios, en grande; etiqueta chica arriba) ===== */
-/* Celular: una debajo de la otra a todo el ancho. Desde 720 px: 2 columnas; a la izquierda la 1 y la 2 apiladas (vertical + apaisada)
-   y a la derecha la 3 (muy vertical), así las dos columnas terminan casi a la misma altura y cada captura queda de ~490–550 px. */
-.grid-testimonios{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:40px}
-.grid-testimonios>li{min-width:0}
+/* ===== 4 · Clientes de más de un año (v15p: carrusel continuo de las 6 capturas de WhatsApp) ===== */
+/* Las capturas van una al lado de la otra en una pista que se mueve sola de derecha a izquierda, en bucle sin saltos: la pista
+   lleva el grupo original y su copia (aria-hidden) y se corre -50 %. ~6,7 s por tarjeta (6 tarjetas ≈ 40 s; la duración sale de
+   src/testimonios.js en --marquee-duracion). Se pausa con el mouse (solo donde hay hover real), con el foco por teclado, al
+   mantener tocado (clase .pausado, JS) y con el botón «Pausar movimiento» (.pausado-manual). Bordes con desvanecido (mask-image).
+   Con «reducir movimiento» no hay animación: queda en fila, con scroll horizontal, y sin la copia. */
+/* a todo el ancho de la pantalla (sale del .contenedor); #clientes recorta (clip) lo que sobre, p. ej. por la barra de scroll, así no hay scroll horizontal */
+#clientes{overflow-x:clip}
+.marquee{--marquee-ancho:400px;--marquee-gap:28px;position:relative;width:100vw;margin:30px 0 0 calc(50% - 50vw);overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.marquee-pista{display:flex;width:max-content;padding:10px 0 30px;animation:marquee-mover var(--marquee-duracion,40s) linear infinite;will-change:transform}
+@keyframes marquee-mover{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-grupo{list-style:none;margin:0;padding:0 var(--marquee-gap) 0 0;display:flex;flex:none;gap:var(--marquee-gap);align-items:flex-start}
+.marquee-grupo>li{flex:none;width:var(--marquee-ancho);min-width:0}
+@media (hover:hover){.marquee:hover .marquee-pista{animation-play-state:paused}}
+.marquee:focus-within .marquee-pista,.marquee.pausado .marquee-pista,.marquee.pausado-manual .marquee-pista,html.visor-abierto .marquee-pista{animation-play-state:paused}
+@supports selector(:has(*)){
+  /* con :has, el foco del mouse (al volver del visor) no deja la pista frenada; el del teclado sí */
+  .marquee:focus-within:not(:has(:focus-visible)):not(.pausado):not(.pausado-manual):not(:hover) .marquee-pista{animation-play-state:running}
+}
+.marquee-pausa{display:block;margin:0 auto;padding:8px 18px;border-radius:999px;border:2px solid var(--sapphire);background:var(--blanco);color:var(--sapphire);
+  font:inherit;font-size:.86rem;font-weight:700;line-height:1.3;cursor:pointer}
+.marquee-pausa[hidden]{display:none}
+.marquee-pausa:hover{background:var(--fairy)}
+.marquee-pausa:focus-visible{outline:3px solid var(--sapphire);outline-offset:3px}
 .testimonio{margin:0;position:relative;display:flex;flex-direction:column;gap:12px} /* relative: ancla los .sr-only (sin scroll horizontal) */
 .testimonio-cabeza{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .testimonio-nombre{flex:1 0 100%;font-size:1.2rem;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -250,11 +278,17 @@ p{margin:0 0 1em}
 .testimonio-lupa{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   background:var(--blanco);color:var(--sapphire);box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .testimonio-lupa svg{width:22px;height:22px}
-@media (min-width:720px){
-  .grid-testimonios{grid-template-columns:minmax(0,.87fr) minmax(0,1fr);gap:36px 32px;align-items:start}
-  .grid-testimonios>li:nth-child(1){grid-column:1;grid-row:1}
-  .grid-testimonios>li:nth-child(2){grid-column:1;grid-row:2}
-  .grid-testimonios>li:nth-child(3){grid-column:2;grid-row:1 / span 2}
+@media (max-width:719px){
+  /* celular: tarjetas de ~78 % del ancho */
+  .marquee{--marquee-ancho:min(78vw,340px);--marquee-gap:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}
+  .marquee-pista{animation:none}
+  .marquee-copia{display:none}
+  .marquee-grupo{padding-left:24px}
+  .marquee-grupo>li{scroll-snap-align:start}
+  .marquee-pausa{display:none}
 }
 /* Visor (con JS): la captura en grande en un <dialog> modal. Cierra con el botón, clic afuera o Escape. Sin JS, el enlace abre el jpg. */
 .visor{padding:0;border:0;border-radius:18px;background:#1e1e1e;width:min(94vw,680px);max-width:none;max-height:92vh;overflow:auto;overscroll-behavior:contain}
@@ -465,8 +499,6 @@ body.vista-formulario .menu,body.vista-formulario .nav .btn{display:none!importa
 .agenda-marco .ph-bloque{padding:40px 16px}
 .aviso-maqueta{font-size:.8rem;margin-top:12px}
 @media (min-width:720px){.form-caja{padding:40px 40px}}
-/* v15g: política de privacidad en VISTA APARTE (?privacidad), mismo mecanismo que el formulario: se ocultan la landing, el pie,
-   el menú, los botones de la cabecera y el flotante; queda la banda BORRADOR y el noindex de toda la página. */
 #privacidad{display:none}
 body.vista-privacidad #privacidad{display:block;min-height:calc(100vh - 7rem)}
 body.vista-privacidad main > section:not(#privacidad),body.vista-privacidad footer,body.vista-privacidad .cta-flotante,
@@ -535,10 +567,40 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
   .llamada-punto{animation:none}
   .rv-tarjeta,.rv-tarjeta-in{opacity:1!important;transform:none!important}
 }
+/* ===== v15o · CELULAR (pedido de Gala: «justificá los textos y centrá los títulos, optimizado para celular») =====
+   TODO va dentro de este @media (max-width:719px), el mismo corte móvil del resto del archivo (botón flotante, pie): el
+   escritorio y la tablet no cambian. Títulos (h1/h2/h3, preguntas del FAQ, nombres de planes y de testimonios) centrados;
+   párrafos de cuerpo y listas de texto largo justificados con guionado (lang="es-AR" en <html>). Una línea corta justificada
+   queda alineada a la izquierda (la última línea nunca se estira), así las viñetas cortas quedan como estaban.
+   NO se justifican: botones, chips/globos, badges, precios, etiquetas y campos del formulario, errores, pie, testimonios
+   (capturas), pantallas de resultado del formulario, la franja de oferta ni las etiquetas/números del carrusel de planes. */
+@media (max-width:719px){
+  main h1,main h2,main h3{text-align:center}
+  /* Hero: el lockup no se toca (cada línea ya llena la columna); se centran la bajada y los botones. */
+  .hero-bajada{text-align:center;margin-left:auto;margin-right:auto}
+  .hero-ctas{justify-content:center}
+  /* Encabezados de tarjetas / testimonios / línea de tiempo / FAQ */
+  .testimonio-cabeza{justify-content:center;text-align:center}
+  .hito-n{text-align:center}
+  .faq summary{text-align:center;padding-left:36px}
+  /* Bloques con botón: el botón va centrado debajo del texto (el texto se justifica igual, abajo). */
+  #sobre-gala .sobre>div,.consultoria-texto{text-align:center}
+  .consultoria .oferta-franja--izq{margin-left:auto;margin-right:auto;justify-content:center;text-align:center}
+  /* Texto de cuerpo justificado. Viñetas: solo las de texto largo (li.texto-largo, ≥ 60 caracteres); las cortas y la lista de la
+     consultoría (ítems de 50–60) quedan alineadas como estaban. Las tarjetas de planes (columna de ~250 px en el carrusel) no se
+     justifican: en ese ancho quedaban espacios de hasta 1 em entre palabras. */
+  .cf-texto p,#sobre-gala .sobre>div>p,.hito p,.consultoria-texto>p:not(.oferta):not(.consultoria-precio):not(.nota),
+  li.texto-largo,.faq details p,#formulario .contenedor>.centro>.sub,.privacidad .texto-legal p{
+    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+  .lista-blanca li{text-align:left}
+  /* Un email no se puede cortar: justificado dejaba un hueco de ~5 em en la línea anterior. Ese párrafo va a la izquierda. */
+  .privacidad .texto-legal p:has(a[href^="mailto"]){text-align:left}
+}
 </style>
 </head>
 <body>
 <!--PIXEL-NOSCRIPT-INICIO-->
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1887174845956577&ev=PageView&noscript=1"/></noscript>
 <!--PIXEL-NOSCRIPT-FIN-->
 <script>
 /* v15: vista aparte del formulario. Con ?plan=…, ?formulario o #formulario la página muestra solo el formulario (sin parpadeo de la landing). */
@@ -546,7 +608,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 /* v15g: vista aparte de la política de privacidad (?privacidad). Si la URL pide el formulario, gana el formulario. */
 (function () { if (!document.body.classList.contains('vista-formulario') && /[?&]privacidad(=|&|$)/.test(location.search)) document.body.classList.add('vista-privacidad'); })();
 </script>
-<div id="topbar"><div class="borrador" id="banda-borrador" role="note">BORRADOR v15 para revisión de Gala · no publicado · los recuadros amarillos son contenido a completar</div>
+<div id="topbar">
 <header class="nav">
   <div class="contenedor">
     <a class="logo" id="logo" href="#inicio">Gala<span>.</span></a>
@@ -650,15 +712,18 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
 <section class="seccion" id="clientes">
   <div class="contenedor">
     <h2>Clientes con quienes trabajo hace más de un año</h2>
-    <!-- v15k: 3 testimonios reales aprobados por Gala (con nombre), como capturas de WhatsApp en grande (img/testimonio-1..3,
-         sin metadatos). El texto completo va oculto a la vista (.sr-only) para lectores de pantalla y buscadores. No editar a mano:
-         se genera desde CONFIG.testimonios en src/testimonios.js con node tests/build.js. -->
-    <ul class="grid-testimonios">
+    <!-- v15p: carrusel continuo con los 6 testimonios reales aprobados por Gala (con nombre o usuario), como capturas de WhatsApp
+         (img/testimonio-1..6, sin metadatos). Cada captura lleva su texto completo oculto a la vista (.sr-only) para lectores de
+         pantalla y buscadores; la copia del bucle va aria-hidden. No editar a mano: se genera desde CONFIG.testimonios en
+         src/testimonios.js con node tests/build.js. -->
 <!--TESTIMONIOS-INICIO-->
+<div class="marquee" id="marquee-testimonios" role="region" aria-label="Testimonios de clientes">
+  <div class="marquee-pista" style="--marquee-duracion:40s">
+    <ul class="marquee-grupo">
       <li><figure class="testimonio" id="testimonio-1">
         <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Juanmansilla.art</h3><p class="testimonio-rubro">edición de video y venta de cursos online</p><p class="testimonio-tiempo">Trabajamos juntos hace más de un año</p></figcaption>
         <a class="testimonio-captura" href="img/testimonio-1.jpg"><picture>
-          <source type="image/webp" srcset="img/testimonio-1-600.webp 600w, img/testimonio-1.webp 1179w" sizes="(min-width:1120px) 560px, (min-width:720px) 50vw, calc(100vw - 48px)">
+          <source type="image/webp" srcset="img/testimonio-1-600.webp 600w, img/testimonio-1.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
           <img src="img/testimonio-1.jpg" width="1179" height="1035" alt="Captura de WhatsApp del testimonio de Juanmansilla.art" loading="lazy" decoding="async">
         </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
         <blockquote class="sr-only"><p>«Galita! Hace más de un año que venimos trabajando en conjunto. Lo que más destaco es la atención y el asesoramiento constante. Valor que aprecio es el estar siempre a la vanguardia, informándote y aplicando nuevas herramientas. No solo tuvimos grandes resultados con Meta sino también en el progreso de los creativos y videos. Agradecido completamente y a cumplir más metas/objetivos 💪💪»</p></blockquote>
@@ -666,7 +731,7 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <li><figure class="testimonio" id="testimonio-2">
         <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Fratello Patas Flambeadas</h3><p class="testimonio-rubro">catering de patas y envíos a domicilio</p><p class="testimonio-tiempo">Trabajamos juntos hace 1 año y 3 meses</p></figcaption>
         <a class="testimonio-captura" href="img/testimonio-2.jpg"><picture>
-          <source type="image/webp" srcset="img/testimonio-2-600.webp 600w, img/testimonio-2.webp 1179w" sizes="(min-width:1120px) 560px, (min-width:720px) 50vw, calc(100vw - 48px)">
+          <source type="image/webp" srcset="img/testimonio-2-600.webp 600w, img/testimonio-2.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
           <img src="img/testimonio-2.jpg" width="1179" height="940" alt="Captura de WhatsApp del testimonio de Fratello Patas Flambeadas" loading="lazy" decoding="async">
         </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
         <blockquote class="sr-only"><p>«Hace 1 año y tres meses que trabajo con Gala y los comienzos fueron auspiciosos y la verdad que no paramos de crecer mes a mes. Si bien me falta un poco de contenido, vos sos un 10 de 10 en lo que hacés y gracias por tenerme tanta paciencia en las cosas técnicas. Me encanta trabajar con vos porque los resultados dan su fruto siempre y vas innovando día a día.»</p></blockquote>
@@ -674,13 +739,84 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <li><figure class="testimonio" id="testimonio-3">
         <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Agrimensorya</h3><p class="testimonio-rubro">servicio de mensuras</p><p class="testimonio-tiempo">Trabajamos juntos hace un año</p></figcaption>
         <a class="testimonio-captura" href="img/testimonio-3.jpg"><picture>
-          <source type="image/webp" srcset="img/testimonio-3-600.webp 600w, img/testimonio-3.webp 1179w" sizes="(min-width:1120px) 560px, (min-width:720px) 50vw, calc(100vw - 48px)">
+          <source type="image/webp" srcset="img/testimonio-3-600.webp 600w, img/testimonio-3.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
           <img src="img/testimonio-3.jpg" width="1179" height="1968" alt="Captura de WhatsApp del testimonio de Agrimensorya" loading="lazy" decoding="async">
         </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
         <blockquote class="sr-only"><p>«Hace un año que trabajamos con Gala y desde el primer día fue súper amable. Nos explicó todo y nos ayudó a conectar Instagram y Facebook. Siempre nos contó qué tipo de campañas íbamos a hacer y fue honesta con el presupuesto que había que invertir. Los resultados llegaron súper rápido: hoy el 80% de nuestros clientes nos llegan a través de sus anuncios, y llegan súper calificados, sabiendo lo que necesitan. Pudimos escalar bastante el negocio, al punto de tener más consultas de las que podíamos atender! Nos encanta trabajar con ella porque siempre le podemos pedir cambios o consultarle cosas, y nos explica todo con muy buena onda. Además, propone ideas nuevas todo el tiempo y nos enseñó un montón. Trabajar con Gala fue, de verdad, un aprendizaje constante. Gracias, Gala! Súper recomendable.»</p></blockquote>
       </figure></li>
-<!--TESTIMONIOS-FIN-->
+      <li><figure class="testimonio" id="testimonio-4">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">@inmoterra</h3></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-4.jpg"><picture>
+          <source type="image/webp" srcset="img/testimonio-4-600.webp 600w, img/testimonio-4.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-4.jpg" width="1179" height="1134" alt="Captura de WhatsApp del testimonio de @inmoterra" loading="lazy" decoding="async">
+        </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+        <blockquote class="sr-only"><p>«Galaa 👋🏻 Estamos muy contentos con los logros de este año, excelente trabajo en conjunto. Creo que lo que más marcó la diferencia fue que se hayan metido de lleno en el negocio y se tomaron el laburo de entenderlo en serio y desde adentro, eso es un diferencial enorme. Desde la parte creativa hasta la automatización de procesos y campañas en Meta, todo fue mejorando a lo largo del año. Fue un muy buen año laburando juntos 💪»</p></blockquote>
+      </figure></li>
+      <li><figure class="testimonio" id="testimonio-5">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">@kidriderr</h3></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-5.jpg"><picture>
+          <source type="image/webp" srcset="img/testimonio-5-600.webp 600w, img/testimonio-5.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-5.jpg" width="1179" height="727" alt="Captura de WhatsApp del testimonio de @kidriderr" loading="lazy" decoding="async">
+        </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+        <blockquote class="sr-only"><p>«Hola Gala, quería agradecerte por tu servicio. No solo mejoró la performance de mis clientes en la agencia sino que también aumentó la calidad de todo el equipo interno de la agencia. La predisposición, calidad y rapidez en la entrega de creo que fue clave. Gracias y vamos por más»</p></blockquote>
+      </figure></li>
+      <li><figure class="testimonio" id="testimonio-6">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">@sprintcoffe.arg</h3></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-6.jpg"><picture>
+          <source type="image/webp" srcset="img/testimonio-6-600.webp 600w, img/testimonio-6.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-6.jpg" width="1179" height="430" alt="Captura de WhatsApp del testimonio de @sprintcoffe.arg" loading="lazy" decoding="async">
+        </picture><span class="sr-only"> (ver en grande)</span><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+        <blockquote class="sr-only"><p>«Galaaa!! Te quería agradecer por tu tiempo, la asesoría me ayudó muchísimo a entender en profundidad mi negocio y saber qué estaba faltando»</p></blockquote>
+      </figure></li>
     </ul>
+    <ul class="marquee-grupo marquee-copia" aria-hidden="true">
+      <li><figure class="testimonio">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Juanmansilla.art</h3><p class="testimonio-rubro">edición de video y venta de cursos online</p><p class="testimonio-tiempo">Trabajamos juntos hace más de un año</p></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-1.jpg" tabindex="-1" data-original="testimonio-1"><picture>
+          <source type="image/webp" srcset="img/testimonio-1-600.webp 600w, img/testimonio-1.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-1.jpg" width="1179" height="1035" alt="" loading="lazy" decoding="async">
+        </picture><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      </figure></li>
+      <li><figure class="testimonio">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Fratello Patas Flambeadas</h3><p class="testimonio-rubro">catering de patas y envíos a domicilio</p><p class="testimonio-tiempo">Trabajamos juntos hace 1 año y 3 meses</p></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-2.jpg" tabindex="-1" data-original="testimonio-2"><picture>
+          <source type="image/webp" srcset="img/testimonio-2-600.webp 600w, img/testimonio-2.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-2.jpg" width="1179" height="940" alt="" loading="lazy" decoding="async">
+        </picture><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      </figure></li>
+      <li><figure class="testimonio">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">Agrimensorya</h3><p class="testimonio-rubro">servicio de mensuras</p><p class="testimonio-tiempo">Trabajamos juntos hace un año</p></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-3.jpg" tabindex="-1" data-original="testimonio-3"><picture>
+          <source type="image/webp" srcset="img/testimonio-3-600.webp 600w, img/testimonio-3.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-3.jpg" width="1179" height="1968" alt="" loading="lazy" decoding="async">
+        </picture><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      </figure></li>
+      <li><figure class="testimonio">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">@inmoterra</h3></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-4.jpg" tabindex="-1" data-original="testimonio-4"><picture>
+          <source type="image/webp" srcset="img/testimonio-4-600.webp 600w, img/testimonio-4.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-4.jpg" width="1179" height="1134" alt="" loading="lazy" decoding="async">
+        </picture><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      </figure></li>
+      <li><figure class="testimonio">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">@kidriderr</h3></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-5.jpg" tabindex="-1" data-original="testimonio-5"><picture>
+          <source type="image/webp" srcset="img/testimonio-5-600.webp 600w, img/testimonio-5.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-5.jpg" width="1179" height="727" alt="" loading="lazy" decoding="async">
+        </picture><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      </figure></li>
+      <li><figure class="testimonio">
+        <figcaption class="testimonio-cabeza"><h3 class="testimonio-nombre">@sprintcoffe.arg</h3></figcaption>
+        <a class="testimonio-captura" href="img/testimonio-6.jpg" tabindex="-1" data-original="testimonio-6"><picture>
+          <source type="image/webp" srcset="img/testimonio-6-600.webp 600w, img/testimonio-6.webp 1179w" sizes="(min-width:720px) 400px, 78vw">
+          <img src="img/testimonio-6.jpg" width="1179" height="430" alt="" loading="lazy" decoding="async">
+        </picture><span class="testimonio-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
+      </figure></li>
+    </ul>
+  </div>
+  <button type="button" class="marquee-pausa" aria-pressed="false" hidden>Pausar movimiento</button>
+</div>
+<!--TESTIMONIOS-FIN-->
     <dialog class="visor" id="visor-testimonio" aria-label="Captura del testimonio en grande">
       <button type="button" class="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <img alt="" decoding="async">
@@ -790,12 +926,12 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
     <div class="tray-texto">
       <h2>Trayectoria</h2>
       <ul class="lista-tray">
-        <li>Instituto Superior de Comercio Manuel Belgrano: tecnicatura de 3 años en marketing y comercialización.</li>
+        <li class="texto-largo">Instituto Superior de Comercio Manuel Belgrano: tecnicatura de 3 años en marketing y comercialización.</li>
         <li>Speaker en NEA TECH (Corrientes 2026).</li>
         <li>Ganadora de AI Weekend Rosario 2025.</li>
-        <li>Trabajo con Meta desde hace 2 años, con más de 150 campañas.</li>
-        <li>Trabajé con inmobiliarias y me especialicé en sistematizar sus procesos y en entender cómo funcionan los negocios. Eso lo apliqué después a otros rubros: salud, gastronomía, indumentaria, odontología e infoproductos.</li>
-        <li>Especialista en IA, optimización de embudos con mis clientes y asesorías.</li>
+        <li class="texto-largo">Trabajo con Meta desde hace 2 años, con más de 150 campañas.</li>
+        <li class="texto-largo-izq">Trabajé con inmobiliarias y me especialicé en sistematizar sus procesos y en entender cómo funcionan los negocios. Eso lo apliqué después a otros rubros: salud, gastronomía, indumentaria, odontología e infoproductos.</li>
+        <li class="texto-largo">Especialista en IA, optimización de embudos con mis clientes y asesorías.</li>
       </ul>
     </div>
     <figure class="tray-foto">
@@ -899,26 +1035,26 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
         <h2>Esto es para vos si:</h2>
         <ul class="lista-pv lista-si">
           <li>Querés escalar tus ventas y empezar a publicitar en Meta.</li>
-          <li>Querés vender mucho más por redes y que esas redes en las que tanto te esforzás conviertan.</li>
-          <li>Considerás que Instagram y las redes sociales son un canal para generar resultados.</li>
+          <li class="texto-largo">Querés vender mucho más por redes y que esas redes en las que tanto te esforzás conviertan.</li>
+          <li class="texto-largo-izq">Considerás que Instagram y las redes sociales son un canal para generar resultados.</li>
           <li>Querés darle importancia a la digitalización.</li>
-          <li>Sabés que tu marca está estancada y ves que hay muchas opciones o cosas para hacer.</li>
-          <li>Te gustaría tener claridad sobre lo que vas a hacer: números claros y un plan, no un golpe de suerte.</li>
-          <li>Estás predispuesto a aprender cosas nuevas, te gusta iterar y sos consciente de que el trabajo es un proceso.</li>
+          <li class="texto-largo">Sabés que tu marca está estancada y ves que hay muchas opciones o cosas para hacer.</li>
+          <li class="texto-largo">Te gustaría tener claridad sobre lo que vas a hacer: números claros y un plan, no un golpe de suerte.</li>
+          <li class="texto-largo">Estás predispuesto a aprender cosas nuevas, te gusta iterar y sos consciente de que el trabajo es un proceso.</li>
           <li>Querés acompañamiento y te gusta el trabajo a largo plazo.</li>
         </ul>
       </div>
       <div class="pv-col">
         <h3>No es para vos si:</h3>
         <ul class="lista-pv lista-no">
-          <li>Todavía no sabés qué producto vender (sin producto no hay venta).</li>
-          <li>No tenés el Instagram más o menos en orden: ni publicaciones, ni material, ni producción hechos.</li>
+          <li class="texto-largo">Todavía no sabés qué producto vender (sin producto no hay venta).</li>
+          <li class="texto-largo">No tenés el Instagram más o menos en orden: ni publicaciones, ni material, ni producción hechos.</li>
           <li>No tenés tus contraseñas y tu Instagram organizados.</li>
           <li>La digitalización no va a ser una prioridad para vos.</li>
-          <li>No querés escalar tus ventas en Meta ni invertir para crecer.</li>
-          <li>No querés invertir como mínimo $200.000 por mes en anuncios de Meta.</li>
-          <li>No valorás la importancia de la constancia y del crecimiento digital.</li>
-          <li>No vas a hacer los anuncios que te propongo ni a aplicar lo que trabajamos.</li>
+          <li class="texto-largo">No querés escalar tus ventas en Meta ni invertir para crecer.</li>
+          <li class="texto-largo">No querés invertir como mínimo $200.000 por mes en anuncios de Meta.</li>
+          <li class="texto-largo">No valorás la importancia de la constancia y del crecimiento digital.</li>
+          <li class="texto-largo-izq">No vas a hacer los anuncios que te propongo ni a aplicar lo que trabajamos.</li>
         </ul>
       </div>
     </div>
@@ -1007,17 +1143,17 @@ section,.form-caja,.resultado{scroll-margin-top:140px}
       <h2>Qué datos te pido</h2>
       <ul>
         <li>Tu nombre y apellido, email y WhatsApp.</li>
-        <li>El nombre de tu negocio y qué vendés, tu rubro y tu Instagram o web (si me lo pasás).</li>
-        <li>Tus respuestas del formulario: con qué plan querés arrancar, en qué momento estás, cuánto invertís en pauta y en qué moneda, cómo venís con la publicidad, si sos quien decide y cuándo querés arrancar.</li>
-        <li>La fecha en que lo completaste y desde dónde llegaste a la web (por ejemplo, desde qué anuncio o publicación).</li>
+        <li class="texto-largo">El nombre de tu negocio y qué vendés, tu rubro y tu Instagram o web (si me lo pasás).</li>
+        <li class="texto-largo">Tus respuestas del formulario: con qué plan querés arrancar, en qué momento estás, cuánto invertís en pauta y en qué moneda, cómo venís con la publicidad, si sos quien decide y cuándo querés arrancar.</li>
+        <li class="texto-largo">La fecha en que lo completaste y desde dónde llegaste a la web (por ejemplo, desde qué anuncio o publicación).</li>
       </ul>
 
       <h2>Para qué los uso</h2>
       <ul>
-        <li>Para contactarte por email o WhatsApp y coordinar la llamada de diagnóstico.</li>
+        <li class="texto-largo">Para contactarte por email o WhatsApp y coordinar la llamada de diagnóstico.</li>
         <li>Para recomendarte el plan que mejor te sirve.</li>
-        <li>Para mandarte información relacionada con lo que me consultaste.</li>
-        <li>Para crear públicos para mis anuncios en Meta (Facebook e Instagram).</li>
+        <li class="texto-largo">Para mandarte información relacionada con lo que me consultaste.</li>
+        <li class="texto-largo">Para crear públicos para mis anuncios en Meta (Facebook e Instagram).</li>
       </ul>
 
       <h2>Dónde se guardan</h2>
@@ -1055,7 +1191,7 @@ var CONFIG = Object.assign({
   // «URL de la aplicación web», la que termina en /exec (no la que termina en /dev). Se pega completa, con https.
   // Vacío = modo maqueta: no guarda en la planilla (solo en este navegador) y avisa «Modo maqueta» al final.
   // v15m: conectado a la app web de Apps Script de Gala (planilla de leads). Las pruebas lo pisan con su endpoint falso.
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbwBhaW1-rLA39By1p3vbwvWi0DtT3BhSpDkeKTwJoGLNGMakoeRHujZRDcXxba_SDcY-w/exec',
   // URL del programa de citas de Google Calendar (llamada de diagnóstico). Si califica, la agenda se muestra directo en la pantalla de resultado.
   // v15h: programa de citas de Gala (llamada de diagnóstico de 30 min por Meet). Se embebe bien: Google no bloquea el iframe.
   agendaUrl: 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ08Cg4G2svJ1wFeJEDyd26gvxw15c_Fs0gHQZHkmvGbffBXbhCOt9WQoGsBKKKX1ug7sK3Z0X_t',
@@ -1070,11 +1206,11 @@ var CONFIG = Object.assign({
   // por eso Schedule se dispara en el botón «Elegir horario» y no al reservar el turno.
   // v15l: píxel de Gala. Es lo que va a producción. node tests/build.js arma con este ID el bloque noscript del píxel (un solo lugar)
   // y publicar-vista-previa.sh lo vacía en la copia de la vista previa de GitHub Pages (borrador: no ensucia los datos).
-  metaPixelId: '',
+  metaPixelId: '1887174845956577',
   // Pesos por US$1 para los rangos en dólares del formulario. No lo edites acá: se cambia en src/reglas.js (tipoCambioARS)
   // y node tests/build.js lo copia a este CONFIG, a REGLAS y a Codigo.gs (así la planilla guarda el mismo texto).
   tipoCambioARS: 1630, // CONFIG = REGLAS.tipoCambioARS (lo sincroniza el build)
-  mostrarBorrador: true,
+  mostrarBorrador: false,
   fotoHero: '', // URL o ruta de la foto de Gala para el fondo del hero
   // Estilo del titular del hero: 'a', 'b' o 'c' (para comparar sin tocar esto: agregá ?hero=a, ?hero=b o ?hero=c a la URL).
   heroVariante: 'c',
@@ -1284,10 +1420,6 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
   var moneda = 'ARS', actual = 1, leadId = '', pasos = [], total = 0;
   var btnSig = document.getElementById('btn-siguiente'), btnAtras = document.getElementById('btn-atras');
 
-  if (!CONFIG.mostrarBorrador) {
-    var banda = document.getElementById('banda-borrador');
-    if (banda) banda.remove();
-  }
 
   if (CONFIG.fotoHero) {
     var cajaFoto = document.getElementById('hero-foto');
@@ -1765,24 +1897,26 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
     rvIo.observe(rv);
   }
 
-  // v15k: visor de las capturas de #clientes. Tocar una captura la abre en grande en un <dialog> modal (foco en «Cerrar»);
-  // cierra con el botón, con clic afuera (en el fondo) o con Escape, y el foco vuelve a la captura. Sin JS o sin <dialog>,
-  // el enlace abre el jpg (la captura se ve igual en la página). Usa la misma imagen que ya referencia el enlace.
-  var visor = document.getElementById('visor-testimonio');
-  if (visor && typeof visor.showModal === 'function') {
+  // v15k/v15p: visor de las capturas de #clientes. Tocar una captura (también las de la copia del carrusel) la abre en grande
+  // en un <dialog> modal (foco en «Cerrar»); cierra con el botón, con clic afuera (en el fondo) o con Escape, y el foco vuelve
+  // a la captura (si fue la copia aria-hidden, a su original). Sin JS o sin <dialog>, el enlace abre el jpg. Un solo
+  // listener delegado en el carrusel.
+  var visor = document.getElementById('visor-testimonio'), marquee = document.getElementById('marquee-testimonios');
+  if (visor && marquee && typeof visor.showModal === 'function') {
     var visorImg = visor.querySelector('img'), visorDesde = null;
-    Array.prototype.forEach.call(document.querySelectorAll('#clientes .testimonio-captura'), function (a) {
-      a.addEventListener('click', function (e) {
-        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // nueva pestaña: lo de siempre
-        e.preventDefault();
-        var img = a.querySelector('img'), href = a.getAttribute('href');
-        visorImg.setAttribute('width', img.getAttribute('width')); visorImg.setAttribute('height', img.getAttribute('height'));
-        visorImg.src = /\.webp(\?|$)/.test(img.currentSrc || '') ? href.replace(/\.jpg$/, '.webp') : href;
-        visorImg.alt = img.alt;
-        visorDesde = a;
-        document.documentElement.classList.add('visor-abierto');
-        visor.showModal(); visor.scrollTop = 0;
-      });
+    marquee.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.testimonio-captura') : null;
+      if (!a || !marquee.contains(a)) return;
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // nueva pestaña: lo de siempre
+      e.preventDefault();
+      var img = a.querySelector('img'), href = a.getAttribute('href'), nombre = a.closest('.testimonio').querySelector('.testimonio-nombre').textContent;
+      visorImg.setAttribute('width', img.getAttribute('width')); visorImg.setAttribute('height', img.getAttribute('height'));
+      visorImg.src = /\.webp(\?|$)/.test(img.currentSrc || '') ? href.replace(/\.jpg$/, '.webp') : href;
+      visorImg.alt = 'Captura de WhatsApp del testimonio de ' + nombre;
+      var orig = a.getAttribute('data-original');
+      visorDesde = orig ? document.querySelector('#' + orig + ' .testimonio-captura') : a;
+      document.documentElement.classList.add('visor-abierto');
+      visor.showModal(); visor.scrollTop = 0;
     });
     visor.querySelector('.visor-cerrar').addEventListener('click', function () { visor.close(); });
     visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); }); // clic en el fondo
@@ -1790,6 +1924,36 @@ function planDe(id) { return REGLAS.planes[id] || REGLAS.planes.diagnostico; }
       document.documentElement.classList.remove('visor-abierto');
       if (visorDesde) { visorDesde.focus(); visorDesde = null; }
     });
+  }
+
+  // v15p: pausas del carrusel de #clientes. Mouse y teclado se resuelven en CSS (:hover, foco). Acá: mantener tocado en el
+  // celular (se frena mientras el dedo está apoyado) y el botón «Pausar movimiento» / «Reanudar movimiento» (aria-pressed).
+  // El botón nace oculto (hidden) y solo aparece con JS, porque sin JS no serviría.
+  if (marquee) {
+    // Las capturas están en una pista recortada (overflow oculto): el lazy nativo no las carga hasta que entran a la vista y
+    // aparecerían vacías en el borde. Al acercarse a #clientes se pasan a carga normal (eager), todas juntas.
+    var cargarCapturas = function () {
+      Array.prototype.forEach.call(marquee.querySelectorAll('img[loading="lazy"]'), function (im) { im.loading = 'eager'; });
+    };
+    if ('IntersectionObserver' in window) {
+      var obsMq = new IntersectionObserver(function (es) {
+        if (es.some(function (en) { return en.isIntersecting; })) { cargarCapturas(); obsMq.disconnect(); }
+      }, { rootMargin: '900px 0px' });
+      obsMq.observe(marquee);
+    } else cargarCapturas();
+    var pausaBtn = marquee.querySelector('.marquee-pausa');
+    var quitarToque = function () { marquee.classList.remove('pausado'); };
+    marquee.addEventListener('touchstart', function () { marquee.classList.add('pausado'); }, { passive: true });
+    marquee.addEventListener('touchend', quitarToque, { passive: true });
+    marquee.addEventListener('touchcancel', quitarToque, { passive: true });
+    if (pausaBtn) {
+      pausaBtn.hidden = false;
+      pausaBtn.addEventListener('click', function () {
+        var pausado = marquee.classList.toggle('pausado-manual');
+        pausaBtn.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+        pausaBtn.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento';
+      });
+    }
   }
 
   // v15: vista aparte del formulario. ?plan=X (X válido) → arranca en el paso siguiente al de elegir plan, con X marcado.

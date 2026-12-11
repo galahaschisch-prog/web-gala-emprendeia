@@ -1,10 +1,8 @@
-# Web de Gala Haschisch · vista previa (BORRADOR v15)
+# Web de Gala Haschisch
 
-Vista previa **borrador** de la landing de Gala Haschisch (@gala.emprendeia). No es la versión publicada.
+Landing de marca personal de Gala Haschisch (@gala.emprendeia): publicidad en Meta Ads.
 
-- Link de vista previa: https://galahaschisch-prog.github.io/web-gala-emprendeia/
-- Tiene la banda «BORRADOR v15» y está bloqueada para buscadores (`noindex` + `robots.txt`).
-- Los recuadros amarillos son contenido a completar.
-- Los casos muestran solo el rubro, sin nombres de clientes.
-
-Esta carpeta se genera automáticamente con `publicar-vista-previa.sh` desde el proyecto fuente. No editar acá: los cambios se hacen en el proyecto y se vuelven a publicar.
+- Sitio: https://galaemprendeia.com.ar/
+- Página estática (`index.html` + `img/`), servida con GitHub Pages en el dominio propio (`CNAME`).
+- Esta carpeta se genera con `publicar-produccion.sh` desde el proyecto de trabajo. No editar acá: los cambios se hacen en el proyecto.
+- No se publica ningún cambio sin el OK de Gala.
